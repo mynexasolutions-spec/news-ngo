@@ -1,0 +1,470 @@
+{
+  "org": {
+    "name": "Nice Education Welfare Society",
+    "short": "NEWS NGO",
+    "founded": 2015,
+    "email": "news.ngo085@gmail.com",
+    "phones": [
+      "+91-9136516574",
+      "+91-8882484504"
+    ],
+    "chief": {
+      "name": "Mr. Harun Siddiqui",
+      "designation": "Founder & General Secretary"
+    }
+  },
+  "whatsappNumber": "919136516574",
+  "offices": [
+    {
+      "label": "Registered / Head Office",
+      "city": "New Delhi",
+      "address": "F-1/310, Near Shiv Durga Mandir, Sangam Vihar, New Delhi 110080"
+    },
+    {
+      "label": "Branch Office",
+      "city": "New Delhi",
+      "address": "F-2/145, Ratiya Marg, Sangam Vihar, New Delhi 110080"
+    },
+    {
+      "label": "Branch Office",
+      "city": "Faridabad",
+      "address": "H. No. 30, Gali No. 3, Shiv Enclave, Ismailepur, Faridabad, Haryana 121003"
+    },
+    {
+      "label": "Branch Office",
+      "city": "Aligarh",
+      "address": "Building No. 119, Vill. & Post Tapal, Tehsil Khair, NH22A Road, Aligarh, U.P. 202165"
+    }
+  ],
+  "registrations": [
+    {
+      "title": "Society Registration Act 1860",
+      "sub": "Delhi",
+      "value": "S-E/629/Distt. South-East/2015"
+    },
+    {
+      "title": "12A",
+      "sub": "Income Tax Act",
+      "value": "AAABN1223C25DL01"
+    },
+    {
+      "title": "80G",
+      "sub": "Income Tax Act",
+      "value": "AAABN1223C25DL02"
+    },
+    {
+      "title": "NGO Darpan",
+      "sub": "NITI Aayog",
+      "value": "DL/2018/0206972"
+    },
+    {
+      "title": "CSR-1",
+      "sub": "Certificate",
+      "value": "CSR00012826"
+    },
+    {
+      "title": "PAN",
+      "sub": "Permanent Account No.",
+      "value": "AAABN1223C"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Unnati",
+      "logo": "@asset:logos/logo-unnati.png"
+    },
+    {
+      "name": "ETASHA Society",
+      "logo": "@asset:logos/logo-etasha.png"
+    },
+    {
+      "name": "Head Held High",
+      "logo": "@asset:logos/logo-headheldhigh.png"
+    },
+    {
+      "name": "Sukarya",
+      "logo": "@asset:logos/logo-sukarya.png"
+    },
+    {
+      "name": "Navjyoti Global Solutions",
+      "logo": "@asset:logos/logo-navjyoti.png"
+    },
+    {
+      "name": "IL&FS Institute of Skills",
+      "logo": "@asset:logos/logo-iifs.png"
+    }
+  ],
+  "programs": [
+    {
+      "key": "skills",
+      "slug": "skills-development",
+      "galleryCat": "Skills",
+      "title": "Skills Development & Livelihood",
+      "short": "Skills & Livelihood",
+      "tagline": "Job-ready training that connects youth with employment.",
+      "accent": "blue",
+      "cover": "@asset:photos/skills-3.jpg",
+      "images": [
+        "@asset:photos/skills-3.jpg",
+        "@asset:photos/skills-1.jpg",
+        "@asset:photos/skills-2.jpg",
+        "@asset:photos/skills-4.jpg"
+      ],
+      "paragraphs": [
+        "We run employment-oriented skill training programmes that connect youth with jobs, make them self-reliant and prepare them for a better future.",
+        "Training goes beyond technical skills: learners build communication, personality, digital literacy and interview skills, and receive job placement and employment support after completing the course."
+      ],
+      "listTitle": "Training trades",
+      "list": [
+        "Business Associate",
+        "BPO",
+        "BFSI (Banking, Financial Services & Insurance)",
+        "Retail Associate",
+        "Office Executive"
+      ]
+    },
+    {
+      "key": "women",
+      "slug": "women-empowerment",
+      "galleryCat": "Women",
+      "title": "Women Empowerment",
+      "short": "Women Empowerment",
+      "tagline": "Skills, confidence and income for women and girls.",
+      "accent": "orange",
+      "cover": "@asset:photos/women-2.jpg",
+      "images": [
+        "@asset:photos/women-2.jpg",
+        "@asset:photos/women-1.jpg",
+        "@asset:photos/women-3.jpg"
+      ],
+      "paragraphs": [
+        "Our Women Empowerment Programme helps women become financially independent through vocational training, building self-confidence and strengthening their social and economic status.",
+        "Participants also learn professional communication, customer handling, online product selling, social media marketing and basic business management, so they can find jobs or start their own small businesses."
+      ],
+      "listTitle": "Courses offered",
+      "list": [
+        "Sewing Machine Operator",
+        "Fashion Designing",
+        "Beautician",
+        "Digital Literacy & Online Selling"
+      ]
+    },
+    {
+      "key": "remedial",
+      "slug": "remedial-education",
+      "galleryCat": "Education",
+      "title": "Remedial Education",
+      "short": "Remedial Education",
+      "tagline": "Extra learning support for children in Classes 1 to 5.",
+      "accent": "green",
+      "cover": "@asset:photos/remedial-1.jpg",
+      "images": [
+        "@asset:photos/remedial-1.jpg",
+        "@asset:photos/remedial-3.jpg",
+        "@asset:photos/remedial-2.jpg"
+      ],
+      "paragraphs": [
+        "We give academic support to children in Classes 1 to 5 of government schools who need extra guidance and individual attention.",
+        "Through creative and interactive learning we strengthen foundations, build confidence and help reduce school drop-out rates."
+      ],
+      "listTitle": "What children learn",
+      "list": [
+        "Reading & writing skills",
+        "Mathematics & language development",
+        "General knowledge",
+        "Basic computer education",
+        "Communication & personality development"
+      ]
+    },
+    {
+      "key": "health",
+      "slug": "health-hygiene",
+      "galleryCat": "Health",
+      "title": "Health & Hygiene",
+      "short": "Health & Hygiene",
+      "tagline": "Awareness sessions and hygiene kits for families in need.",
+      "accent": "rose",
+      "cover": "@asset:photos/health-2.jpg",
+      "images": [
+        "@asset:photos/health-2.jpg",
+        "@asset:photos/health-1.jpg",
+        "@asset:photos/health-3.jpg"
+      ],
+      "paragraphs": [
+        "Regular awareness sessions help children, women and economically weaker families adopt healthy and safe daily habits.",
+        "We also distribute hygiene support material such as soap, sanitary pads, toothbrushes, toothpaste, masks and hand wash to people in need."
+      ],
+      "listTitle": "Session topics",
+      "list": [
+        "Personal hygiene & cleanliness",
+        "Nutrition & safe drinking water",
+        "Menstrual hygiene",
+        "Hand washing & infection prevention"
+      ]
+    },
+    {
+      "key": "env",
+      "slug": "environmental-conservation",
+      "galleryCat": "Environment",
+      "title": "Environmental Conservation",
+      "short": "Environmental Conservation",
+      "tagline": "Tree plantation drives and green-living campaigns.",
+      "accent": "emerald",
+      "cover": "@asset:photos/env-2.jpg",
+      "images": [
+        "@asset:photos/env-2.jpg",
+        "@asset:photos/env-3.jpg",
+        "@asset:photos/env-5.jpg",
+        "@asset:photos/env-4.jpg"
+      ],
+      "paragraphs": [
+        "Under our Green Earth Initiative we organise tree plantation drives to increase green cover, conserve biodiversity and improve air quality.",
+        "Cleanliness drives, school campaigns and awareness sessions on climate change and the SDGs encourage communities to live sustainably."
+      ],
+      "listTitle": "Focus areas",
+      "list": [
+        "Tree plantation drives",
+        "Pollution control & waste management",
+        "Water conservation",
+        "Reducing plastic use",
+        "Climate change & SDG awareness"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "@asset:photos/g-17.jpg",
+      "alt": "Girls holding their course completion certificates",
+      "cat": "Women",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/g-1.jpg",
+      "alt": "Students training in the computer lab",
+      "cat": "Skills",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/remedial-1.jpg",
+      "alt": "Children studying together in a remedial class",
+      "cat": "Education",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/env-4.jpg",
+      "alt": "Volunteers planting a sapling",
+      "cat": "Environment",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/g-9.jpg",
+      "alt": "Independence Day celebration with students",
+      "cat": "Events",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/health-3.jpg",
+      "alt": "Hygiene kit distribution under the Save Humanity drive",
+      "cat": "Health",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/g-4.jpg",
+      "alt": "A trainee practising on the computer",
+      "cat": "Skills",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/women-1.jpg",
+      "alt": "Women in the computer literacy class",
+      "cat": "Women",
+      "featured": true
+    },
+    {
+      "src": "@asset:photos/g-15.jpg",
+      "alt": "Healthcare trainees in white coats",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-7.jpg",
+      "alt": "Trainees celebrating New Year at the centre",
+      "cat": "Events",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/env-3.jpg",
+      "alt": "Tree plantation drive with local police",
+      "cat": "Environment",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-13.jpg",
+      "alt": "Patient-care practical training session",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-8.jpg",
+      "alt": "Women making rangoli during a group activity",
+      "cat": "Women",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/remedial-2.jpg",
+      "alt": "Children attending an evening learning session",
+      "cat": "Education",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/health-1.jpg",
+      "alt": "Health check-up camp",
+      "cat": "Health",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-14.jpg",
+      "alt": "Counselling session with parents and youth",
+      "cat": "Events",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-2.jpg",
+      "alt": "Batch of learners at their workstations",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/women-3.jpg",
+      "alt": "Trainees on an industry exposure visit",
+      "cat": "Women",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-11.jpg",
+      "alt": "Group photo of a training batch",
+      "cat": "Events",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-6.jpg",
+      "alt": "Women learning macramé craft",
+      "cat": "Women",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-10.jpg",
+      "alt": "Classroom session with healthcare trainees",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/env-5.jpg",
+      "alt": "Youth volunteers planting trees in a park",
+      "cat": "Environment",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-3.jpg",
+      "alt": "Learners during a digital literacy class",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-16.jpg",
+      "alt": "Community health awareness meeting",
+      "cat": "Health",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-5.jpg",
+      "alt": "Collection of relief material at the NEWS office",
+      "cat": "Events",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/g-12.jpg",
+      "alt": "Students in the computer training room",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/skills-1.jpg",
+      "alt": "Interactive activity during a soft-skills session",
+      "cat": "Skills",
+      "featured": false
+    },
+    {
+      "src": "@asset:photos/hero-lab.jpg",
+      "alt": "Full computer lab of trainees",
+      "cat": "Skills",
+      "featured": false
+    }
+  ],
+  "sitePhotos": {
+    "hero": {
+      "src": "@asset:photos/g-17.jpg",
+      "alt": "Young women celebrating with their NEWS course certificates"
+    },
+    "about_main": {
+      "src": "@asset:photos/hero-lab.jpg",
+      "alt": "Trainees at work in the NEWS computer lab"
+    },
+    "about_inset": {
+      "src": "@asset:photos/remedial-3.jpg",
+      "alt": "Children in a remedial education class"
+    },
+    "change_main": {
+      "src": "@asset:photos/remedial-1.jpg",
+      "alt": "Children learning together in a NEWS remedial class"
+    },
+    "change_1": {
+      "src": "@asset:photos/g-7.jpg",
+      "alt": ""
+    },
+    "change_2": {
+      "src": "@asset:photos/health-3.jpg",
+      "alt": ""
+    },
+    "change_3": {
+      "src": "@asset:photos/env-4.jpg",
+      "alt": ""
+    },
+    "certificate": {
+      "src": "@asset:photos/certificate.jpg",
+      "alt": "Certificate of Association presented to Nice Education Welfare Society by IL&FS Institute of Skills"
+    },
+    "impact_bg": {
+      "src": "@asset:photos/g-9.jpg",
+      "alt": ""
+    },
+    "donate_cta": {
+      "src": "@asset:photos/env-4.jpg",
+      "alt": ""
+    },
+    "donate_photo": {
+      "src": "@asset:photos/g-9.jpg",
+      "alt": "NEWS trainees and volunteers"
+    },
+    "banner_about": {
+      "src": "@asset:photos/hero-lab.jpg",
+      "alt": ""
+    },
+    "banner_programs": {
+      "src": "@asset:photos/skills-3.jpg",
+      "alt": ""
+    },
+    "banner_gallery": {
+      "src": "@asset:photos/hero-lab.jpg",
+      "alt": ""
+    },
+    "banner_contact": {
+      "src": "@asset:photos/g-9.jpg",
+      "alt": ""
+    },
+    "banner_donate": {
+      "src": "@asset:photos/env-4.jpg",
+      "alt": ""
+    }
+  }
+}

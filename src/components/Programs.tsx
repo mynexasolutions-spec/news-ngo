@@ -1,17 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, HeartPulse, Laptop, Sprout, UserRound } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { programHref, programs, type Program, type ProgramKey } from "@/lib/data";
-import { SectionHeading } from "./ui";
-
-const icons: Record<ProgramKey, LucideIcon> = {
-  skills: Laptop,
-  women: UserRound,
-  remedial: BookOpen,
-  health: HeartPulse,
-  env: Sprout,
-};
+import { CheckCircle2 } from "lucide-react";
+import { programHref, type Program } from "@/lib/data";
+import { getLanding, getPrograms } from "@/lib/content";
+import { ProgramsGridView, programIcons } from "./landing-views";
 
 const accents: Record<Program["accent"], { chip: string; soft: string; text: string; ring: string }> = {
   blue: { chip: "bg-brand-blue", soft: "bg-brand-blue-soft", text: "text-brand-blue", ring: "ring-brand-blue/20" },
@@ -21,70 +13,20 @@ const accents: Record<Program["accent"], { chip: string; soft: string; text: str
   emerald: { chip: "bg-emerald-600", soft: "bg-emerald-50", text: "text-emerald-600", ring: "ring-emerald-600/20" },
 };
 
-export function ProgramsGrid({ heading = true }: { heading?: boolean }) {
-  return (
-    <section id="programs" className="bg-gradient-to-b from-slate-50 to-white py-20 sm:py-24">
-      <div className="container-x">
-        {heading && (
-          <SectionHeading
-            eyebrow="What we do"
-            title="Our"
-            highlight="Programs"
-            subtitle="Five focused programmes that reach children, youth, women and whole communities across Delhi NCR and beyond."
-          />
-        )}
-
-        <div className={`${heading ? "mt-14" : ""} grid gap-6 sm:grid-cols-2 lg:grid-cols-5`}>
-          {programs.map((p, i) => {
-            const Icon = icons[p.key];
-            return (
-              <Link
-                key={p.key}
-                href={programHref(p)}
-                data-reveal
-                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_-20px_rgba(10,31,77,0.35)] ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(10,31,77,0.45)]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={p.cover}
-                    alt={p.title}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-900/50 to-transparent" />
-                </div>
-                <div className="relative flex flex-1 flex-col px-5 pt-9 pb-5">
-                  <span className="absolute -top-6 left-5 grid size-12 place-items-center rounded-xl bg-brand-orange text-white shadow-lg">
-                    <Icon className="size-6" />
-                  </span>
-                  <h3 className="font-display text-lg leading-snug font-bold text-navy-900">
-                    {p.short}
-                  </h3>
-                  <p className="mt-2 flex-1 text-base leading-relaxed text-ink">{p.tagline}</p>
-                  <span className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-orange px-5 py-2.5 text-base font-bold text-white shadow-md shadow-brand-orange/25 transition group-hover:bg-brand-orange-dark">
-                    Learn more
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
+export async function ProgramsGrid({ heading = true }: { heading?: boolean }) {
+  const [landing, programs] = await Promise.all([getLanding(), getPrograms()]);
+  return <ProgramsGridView c={landing.programs} programs={programs} heading={heading} />;
 }
 
-export function ProgramDetails() {
+export async function ProgramDetails() {
+  const programs = await getPrograms();
   return (
     <div className="bg-white">
       {programs.map((p, idx) => {
-        const Icon = icons[p.key];
+        const Icon = programIcons[p.key];
         const a = accents[p.accent];
         const reverse = idx % 2 === 1;
-        const [main, ...rest] = p.images;
+        const [main = p.cover, ...rest] = p.images;
         return (
           <section
             key={p.key}

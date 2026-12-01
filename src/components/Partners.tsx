@@ -1,38 +1,11 @@
-import Image from "next/image";
 import { FileBadge, FileCheck, FileText, Landmark, ScrollText, ShieldCheck } from "lucide-react";
-import { partners, registrations } from "@/lib/data";
+import { getLanding, getPartners, getSettings } from "@/lib/content";
+import { PartnersView } from "./landing-views";
 import { SectionHeading } from "./ui";
 
-export function Partners() {
-  const loop = [...partners, ...partners];
-  return (
-    <section className="py-20 sm:py-24">
-      <div className="container-x">
-        <SectionHeading
-          eyebrow="Working together"
-          title="Our Partner"
-          highlight="Organizations"
-          subtitle="We collaborate with skilling agencies, corporates and development partners to scale our impact."
-        />
-      </div>
-      <div
-        className="relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-        data-reveal
-      >
-        <ul className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused]">
-          {loop.map((p, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= partners.length}
-              className="flex h-28 w-56 shrink-0 items-center justify-center rounded-2xl bg-white p-5 shadow-[0_10px_30px_-18px_rgba(10,31,77,0.4)] ring-1 ring-slate-100 sm:w-64"
-            >
-              <Image src={p.logo} alt={p.name} sizes="220px" className="max-h-full w-auto object-contain" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+export async function Partners() {
+  const [landing, partners] = await Promise.all([getLanding(), getPartners()]);
+  return <PartnersView c={landing.partners} partners={partners} />;
 }
 
 const regStyles = [
@@ -44,7 +17,8 @@ const regStyles = [
   { icon: Landmark, card: "bg-sky-50 ring-sky-100", icon_: "text-sky-600" },
 ];
 
-export function Legal() {
+export async function Legal() {
+  const { org, registrations } = await getSettings();
   return (
     <section className="py-6 sm:py-10">
       <div className="container-x">
@@ -53,7 +27,7 @@ export function Legal() {
             eyebrow="Transparency"
             title="Legal &"
             highlight="Registration"
-            subtitle="All donations to Nice Education Welfare Society are eligible for tax exemption under Section 80G of the Income Tax Act."
+            subtitle={`All donations to ${org.name} are eligible for tax exemption under Section 80G of the Income Tax Act.`}
           />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {registrations.map((r, i) => {

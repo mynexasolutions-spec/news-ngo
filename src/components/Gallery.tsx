@@ -3,19 +3,19 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { gallery, type GalleryItem } from "@/lib/data";
+import { GALLERY_CATEGORIES, type GalleryItem } from "@/lib/data";
 
-const filters = ["All", "Skills", "Women", "Education", "Health", "Environment", "Events"] as const;
+const filters = ["All", ...GALLERY_CATEGORIES] as const;
 type Filter = (typeof filters)[number];
 
 /** Full gallery for the /gallery page: category filters, masonry grid and a lightbox. */
-export default function GalleryBrowser() {
+export default function GalleryBrowser({ gallery }: { gallery: GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<number | null>(null);
 
   const items = useMemo<GalleryItem[]>(
     () => (filter === "All" ? gallery : gallery.filter((g) => g.cat === filter)),
-    [filter],
+    [filter, gallery],
   );
 
   const step = useCallback(
@@ -62,7 +62,7 @@ export default function GalleryBrowser() {
         <div className="mt-10 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
           {items.map((g, i) => (
             <button
-              key={`${filter}-${i}`}
+              key={`${filter}-${g.id}`}
               type="button"
               onClick={() => setActive(i)}
               className="group relative mb-3 block w-full overflow-hidden rounded-2xl break-inside-avoid shadow-sm sm:mb-4"

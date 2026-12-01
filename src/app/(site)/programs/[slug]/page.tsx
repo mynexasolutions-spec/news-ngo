@@ -6,38 +6,44 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Heart, Mail, Phone } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
 import { DonateCTA } from "@/components/Footer";
-import { gallery, org, programHref, programs, whatsappNumber } from "@/lib/data";
+import { programHref, telHref } from "@/lib/data";
+import { getGallery, getPrograms, getSettings } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
 
 // The five programme pages are prerendered; unknown slugs fall through to notFound() below.
-export function generateStaticParams() {
-  return programs.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPrograms()).map((p) => ({ slug: p.slug }));
 }
 
-const findProgram = (slug: string) => programs.find((p) => p.slug === slug);
+const findProgram = async (slug: string) => (await getPrograms()).find((p) => p.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/programs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = findProgram(slug);
+  const p = await findProgram(slug);
   if (!p) return {};
   return pageMeta(`${p.title} | NEWS NGO`, `${p.tagline} ${p.paragraphs[0]}`, programHref(p));
 }
 
 export default async function ProgramPage({ params }: PageProps<"/programs/[slug]">) {
   const { slug } = await params;
-  const p = findProgram(slug);
+  const [p, programs, gallery, { org, whatsappNumber }] = await Promise.all([
+    findProgram(slug),
+    getPrograms(),
+    getGallery(),
+    getSettings(),
+  ]);
   if (!p) notFound();
 
   // Programme photos first, then matching gallery photos (no duplicates)
   const photoSet = [
     ...p.images.slice(1).map((src) => ({ src, alt: `${p.title} activity` })),
     ...gallery
-      .filter((g) => g.cat === p.galleryCat && !p.images.includes(g.src))
+      .filter((g) => g.cat === p.galleryCat && !p.images.some((img) => img.src === g.src.src))
       .map((g) => ({ src: g.src, alt: g.alt })),
   ].slice(0, 9);
 
   const others = programs.filter((o) => o.key !== p.key);
-  const tel = org.phones[0].replace(/[^+\d]/g, "");
+  const tel = telHref(org.phones[0]);
 
   return (
     <>
@@ -109,13 +115,13 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
                     <Heart className="size-5 fill-white" /> Donate Now
                   </Link>
                   <a
-                    href={`tel:${tel}`}
+                    href={tel}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-base font-bold text-white transition hover:bg-white hover:text-navy-900"
                   >
                     <Phone className="size-5" /> {org.phones[0]}
                   </a>
                   <a
-                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello NEWS NGO, I want to know more about the ${p.title} programme.`)}`}
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${org.short}, I want to know more about the ${p.title} programme.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-base font-bold text-white transition hover:bg-white hover:text-navy-900"

@@ -1,6 +1,6 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { photos } from "@/lib/data";
+import type { Photo } from "@/lib/data";
 
 type Crumb = { label: string; href?: string };
 
@@ -8,13 +8,13 @@ type Crumb = { label: string; href?: string };
 export default function PageBanner({
   title,
   crumbs,
-  image = photos.heroLab,
+  image,
   children,
 }: {
   title: string;
   /** Trail after "Home"; the last item is the current page. */
   crumbs: Crumb[];
-  image?: StaticImageData;
+  image: Photo;
   children?: React.ReactNode;
 }) {
   return (

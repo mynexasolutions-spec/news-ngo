@@ -6,6 +6,7 @@ import { ImpactStrip } from "@/components/Impact";
 import { Legal } from "@/components/Partners";
 import { DonateCTA } from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
+import { getSitePhotos } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta(
   "About Us | NEWS NGO",
@@ -13,12 +14,13 @@ export const metadata: Metadata = pageMeta(
   "/about",
 );
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const photos = await getSitePhotos();
   return (
     <>
       <PageTransition>
       <main>
-        <PageBanner title="About Us" crumbs={[{ label: "About" }]}>
+        <PageBanner title="About Us" crumbs={[{ label: "About" }]} image={photos.banner_about}>
           A Delhi-based registered NGO working since 2015 for education, skill development, women
           empowerment, health and the environment.
         </PageBanner>

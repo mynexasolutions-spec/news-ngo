@@ -1,7 +1,8 @@
 import Link from "next/link";
 import PageTransition from "@/components/PageTransition";
 
-export default function NotFound() {
+/** 404 body, shared by the site-level and root-level not-found pages. */
+export default function NotFoundContent() {
   return (
     <PageTransition>
       <main className="bg-slate-50 pt-[72px]">

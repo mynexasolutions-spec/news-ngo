@@ -17,7 +17,8 @@ import {
 import PageBanner from "@/components/PageBanner";
 import { Legal } from "@/components/Partners";
 import { SectionHeading } from "@/components/ui";
-import { org, photos, whatsappNumber } from "@/lib/data";
+import { telHref } from "@/lib/data";
+import { getSettings, getSitePhotos, getStats } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = pageMeta(
@@ -34,10 +35,16 @@ const impact = [
   { icon: Sprout, title: "A greener tomorrow", text: "Tree plantation drives, cleanliness drives and school awareness campaigns." },
 ];
 
-export default function DonatePage() {
-  const tel = org.phones[0].replace(/[^+\d]/g, "");
-  const wa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello NEWS NGO, I would like to make a donation.")}`;
-  const mail = `mailto:${org.email}?subject=${encodeURIComponent("I would like to donate to NEWS NGO")}`;
+export default async function DonatePage() {
+  const [photos, { org, whatsappNumber, registrations }, stats] = await Promise.all([
+    getSitePhotos(),
+    getSettings(),
+    getStats(),
+  ]);
+  const reg = (title: string) => registrations.find((r) => r.title === title)?.value;
+  const tel = telHref(org.phones[0]);
+  const wa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${org.short}, I would like to make a donation.`)}`;
+  const mail = `mailto:${org.email}?subject=${encodeURIComponent(`I would like to donate to ${org.short}`)}`;
 
   const ways = [
     {
@@ -49,14 +56,14 @@ export default function DonatePage() {
     {
       icon: Building2,
       title: "CSR partnership",
-      text: "We are registered for CSR activities (CSR-1: CSR00012826). Partner with us to run a programme in your community.",
-      cta: { label: "Email for CSR", href: `mailto:${org.email}?subject=${encodeURIComponent("CSR partnership with NEWS NGO")}`, external: false },
+      text: `We are registered for CSR activities${reg("CSR-1") ? ` (CSR-1: ${reg("CSR-1")})` : ""}. Partner with us to run a programme in your community.`,
+      cta: { label: "Email for CSR", href: `mailto:${org.email}?subject=${encodeURIComponent(`CSR partnership with ${org.short}`)}`, external: false },
     },
     {
       icon: Users,
       title: "Volunteer with us",
       text: "Give your time: teach children, mentor trainees, or join a health camp or plantation drive.",
-      cta: { label: "Call us", href: `tel:${tel}`, external: false },
+      cta: { label: "Call us", href: tel, external: false },
     },
   ];
 
@@ -64,7 +71,7 @@ export default function DonatePage() {
     <>
       <PageTransition>
       <main>
-        <PageBanner title="Donate & Support Our Work" crumbs={[{ label: "Donate" }]} image={photos.env4}>
+        <PageBanner title="Donate & Support Our Work" crumbs={[{ label: "Donate" }]} image={photos.banner_donate}>
           Every contribution helps a child learn, a young person find work, and a family live a
           healthier life. All donations are eligible for tax exemption under Section 80G.
         </PageBanner>
@@ -97,10 +104,10 @@ export default function DonatePage() {
                 data-reveal
                 className="relative min-h-64 overflow-hidden rounded-3xl shadow-xl"
               >
-                <Image src={photos.g9} alt="NEWS trainees and volunteers" fill placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                <Image src={photos.donate_photo} alt={photos.donate_photo.alt ?? ""} fill placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/30 to-transparent" />
                 <p className="absolute inset-x-6 bottom-6 font-display text-xl font-bold text-white">
-                  10+ years of work with underprivileged communities
+                  {stats.yearsLabel} years of work with underprivileged communities
                 </p>
               </li>
             </ul>
@@ -149,14 +156,14 @@ export default function DonatePage() {
                   Save tax while you <span className="text-brand-orange">give</span>
                 </h2>
                 <p className="mt-4 text-para text-white">
-                  Nice Education Welfare Society is registered under Section 12A and Section 80G of
-                  the Income Tax Act (80G: AAABN1223C25DL02). Ask us for your 80G receipt when you
+                  {org.name} is registered under Section 12A and Section 80G of the Income Tax
+                  Act{reg("80G") ? ` (80G: ${reg("80G")})` : ""}. Ask us for your 80G receipt when you
                   donate.
                 </p>
               </div>
               <div className="flex flex-col justify-center gap-3 bg-white/5 p-8 sm:p-12">
                 <p className="font-display text-xl font-bold">Talk to us about donating</p>
-                <a href={`tel:${tel}`} className="inline-flex items-center gap-3 rounded-2xl bg-brand-orange px-5 py-4 text-base font-bold transition hover:bg-brand-orange-dark sm:text-lg">
+                <a href={tel} className="inline-flex items-center gap-3 rounded-2xl bg-brand-orange px-5 py-4 text-base font-bold transition hover:bg-brand-orange-dark sm:text-lg">
                   <Phone className="size-5 shrink-0" />
                   <span className="flex flex-col sm:flex-row sm:gap-2">
                     {org.phones.map((ph) => (

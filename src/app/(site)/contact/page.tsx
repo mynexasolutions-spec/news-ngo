@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import PageBanner from "@/components/PageBanner";
 import Contact from "@/components/Contact";
 import { DonateCTA } from "@/components/Footer";
-import { photos } from "@/lib/data";
+import { getSitePhotos } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = pageMeta(
@@ -12,12 +12,13 @@ export const metadata: Metadata = pageMeta(
   "/contact",
 );
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const photos = await getSitePhotos();
   return (
     <>
       <PageTransition>
       <main>
-        <PageBanner title="Contact Us" crumbs={[{ label: "Contact" }]} image={photos.g9}>
+        <PageBanner title="Contact Us" crumbs={[{ label: "Contact" }]} image={photos.banner_contact}>
           Want to volunteer, partner with us, enrol in a course or support our work? Call, WhatsApp
           or send us a message.
         </PageBanner>

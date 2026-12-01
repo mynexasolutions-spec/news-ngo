@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Heart, Menu, X } from "lucide-react";
 import { Logo } from "./ui";
-import { navLinks, programHref, programs } from "@/lib/data";
+import { navLinks, programHref, type ProgramLink } from "@/lib/data";
 
-export default function Header() {
+export default function Header({ programs }: { programs: ProgramLink[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -78,7 +78,7 @@ export default function Header() {
                 <div className="invisible absolute top-full left-1/2 w-[22rem] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <ul className="rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
                     {programs.map((p) => (
-                      <li key={p.key}>
+                      <li key={p.slug}>
                         <Link
                           href={programHref(p)}
                           className={`flex items-center gap-3 rounded-xl p-2 pr-4 text-base font-medium hover:bg-brand-orange-soft hover:text-brand-orange ${
@@ -162,7 +162,7 @@ export default function Header() {
                       </Link>
                     </li>
                     {programs.map((p) => (
-                      <li key={p.key}>
+                      <li key={p.slug}>
                         <Link
                           href={programHref(p)}
                           onClick={close}

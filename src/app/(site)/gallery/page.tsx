@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import PageBanner from "@/components/PageBanner";
 import GalleryBrowser from "@/components/Gallery";
 import { DonateCTA } from "@/components/Footer";
-import { gallery } from "@/lib/data";
+import { getGallery, getSitePhotos } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = pageMeta(
@@ -12,16 +12,17 @@ export const metadata: Metadata = pageMeta(
   "/gallery",
 );
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const [gallery, photos] = await Promise.all([getGallery(), getSitePhotos()]);
   return (
     <>
       <PageTransition>
       <main>
-        <PageBanner title="Photo Gallery" crumbs={[{ label: "Gallery" }]}>
+        <PageBanner title="Photo Gallery" crumbs={[{ label: "Gallery" }]} image={photos.banner_gallery}>
           {gallery.length} photos from our classrooms, training labs, health camps and plantation
           drives. Pick a category to filter, or tap a photo to view it full size.
         </PageBanner>
-        <GalleryBrowser />
+        <GalleryBrowser gallery={gallery} />
         <DonateCTA />
       </main>
       </PageTransition>

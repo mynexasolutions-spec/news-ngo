@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# seed upload cache (holds ImageKit file ids)
+/scripts/seed/.uploads.json
