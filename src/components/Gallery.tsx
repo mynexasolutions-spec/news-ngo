@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { GALLERY_CATEGORIES, type GalleryItem } from "@/lib/data";
-
-const filters = ["All", ...GALLERY_CATEGORIES] as const;
-type Filter = (typeof filters)[number];
+import type { GalleryItem } from "@/lib/data";
 
 /** Full gallery for the /gallery page: category filters, masonry grid and a lightbox. */
-export default function GalleryBrowser({ gallery }: { gallery: GalleryItem[] }) {
-  const [filter, setFilter] = useState<Filter>("All");
+export default function GalleryBrowser({ gallery, categories }: { gallery: GalleryItem[]; categories: string[] }) {
+  // Only categories that have photos are offered as filters.
+  const filters = useMemo(() => ["All", ...categories.filter((c) => gallery.some((g) => g.cat === c))], [categories, gallery]);
+  const [chosen, setFilter] = useState("All");
+  const filter = filters.includes(chosen) ? chosen : "All";
   const [active, setActive] = useState<number | null>(null);
 
   const items = useMemo<GalleryItem[]>(

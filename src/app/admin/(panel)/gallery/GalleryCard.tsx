@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useActionState } from "react";
 import { ArrowLeft, ArrowRight, Trash2 } from "lucide-react";
-import { GALLERY_CATEGORIES, type GalleryItem } from "@/lib/data";
+import type { GalleryItem } from "@/lib/data";
 import ActionButton from "../../_components/ActionButton";
 import { buttonClass, inputClass } from "../../_components/form";
 import { useKeepValuesSubmit } from "../../_components/useKeepValuesSubmit";
@@ -13,10 +13,12 @@ const iconButton = "grid size-9 place-items-center rounded-lg text-slate-500 hov
 
 export default function GalleryCard({
   item,
+  categories,
   prevId,
   nextId,
 }: {
   item: GalleryItem;
+  categories: string[];
   prevId?: number;
   nextId?: number;
 }) {
@@ -44,7 +46,7 @@ export default function GalleryCard({
           className={`${inputClass} resize-none text-sm`}
         />
         <select name="category" defaultValue={item.cat} aria-label="Category" className={`${inputClass} text-sm`}>
-          {GALLERY_CATEGORIES.map((c) => (
+          {(categories.includes(item.cat) ? categories : [...categories, item.cat]).map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>

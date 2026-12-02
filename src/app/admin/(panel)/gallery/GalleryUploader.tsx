@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlus, Upload, X } from "lucide-react";
-import { GALLERY_CATEGORIES, type GalleryCategory } from "@/lib/data";
+import type { GalleryCategory } from "@/lib/data";
 import { buttonClass, inputClass } from "../../_components/form";
 import { resizeImage } from "../../_components/resize";
 import { addGalleryPhoto } from "./actions";
@@ -19,7 +19,13 @@ type Pending = {
 };
 
 /** Pick several photos, give each a caption and category, then upload them one after another. */
-export default function GalleryUploader({ defaultCategory }: { defaultCategory?: GalleryCategory }) {
+export default function GalleryUploader({
+  categories,
+  defaultCategory,
+}: {
+  categories: GalleryCategory[];
+  defaultCategory?: GalleryCategory;
+}) {
   const [items, setItems] = useState<Pending[]>([]);
   const [busy, setBusy] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
@@ -37,7 +43,7 @@ export default function GalleryUploader({ defaultCategory }: { defaultCategory?:
         file,
         preview: URL.createObjectURL(file),
         caption: "",
-        category: defaultCategory ?? "Events",
+        category: defaultCategory ?? categories[0] ?? "",
         featured: false,
         status: "ready",
       });
@@ -88,6 +94,9 @@ export default function GalleryUploader({ defaultCategory }: { defaultCategory?:
           <h2 className="font-display text-lg font-bold text-navy-900">Add photos</h2>
           <p className="text-sm text-slate-500">New photos appear at the start of the gallery. JPG, PNG or WEBP.</p>
         </div>
+        {categories.length === 0 ? (
+          <p className="text-sm font-semibold text-slate-500">Add a category below first.</p>
+        ) : (
         <label className={`${buttonClass.secondary} cursor-pointer`}>
           <ImagePlus className="size-4" /> Choose photos
           <input
@@ -99,6 +108,7 @@ export default function GalleryUploader({ defaultCategory }: { defaultCategory?:
             onChange={(e) => pick(e.target.files)}
           />
         </label>
+        )}
       </div>
 
       {items.length > 0 && (
@@ -120,12 +130,12 @@ export default function GalleryUploader({ defaultCategory }: { defaultCategory?:
                   />
                   <select
                     value={it.category}
-                    onChange={(e) => update(it.key, { category: e.target.value as GalleryCategory })}
+                    onChange={(e) => update(it.key, { category: e.target.value })}
                     disabled={it.status === "uploading"}
                     className={inputClass}
                     aria-label="Category"
                   >
-                    {GALLERY_CATEGORIES.map((c) => (
+                    {categories.map((c) => (
                       <option key={c}>{c}</option>
                     ))}
                   </select>

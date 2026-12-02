@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { programHref, type Program } from "@/lib/data";
 import { getLanding, getPrograms } from "@/lib/content";
-import { ProgramsGridView, programIcons } from "./landing-views";
+import { ProgramsGridView, programIcon } from "./landing-views";
 
 const accents: Record<Program["accent"], { chip: string; soft: string; text: string; ring: string }> = {
   blue: { chip: "bg-brand-blue", soft: "bg-brand-blue-soft", text: "text-brand-blue", ring: "ring-brand-blue/20" },
@@ -23,14 +23,14 @@ export async function ProgramDetails() {
   return (
     <div className="bg-white">
       {programs.map((p, idx) => {
-        const Icon = programIcons[p.key];
+        const Icon = programIcon(p.icon);
         const a = accents[p.accent];
         const reverse = idx % 2 === 1;
         const [main = p.cover, ...rest] = p.images;
         return (
           <section
-            key={p.key}
-            id={`program-${p.key}`}
+            key={p.slug}
+            id={`program-${p.slug}`}
             className={`py-16 sm:py-20 ${idx % 2 === 1 ? "bg-slate-50/70" : ""}`}
           >
             <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

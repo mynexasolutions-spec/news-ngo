@@ -21,8 +21,8 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const GALLERY_CATEGORIES = ["Skills", "Women", "Education", "Health", "Environment", "Events"] as const;
-export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
+/** Gallery categories are managed in the admin (Gallery → Categories); this is just a name. */
+export type GalleryCategory = string;
 
 export type GalleryItem = {
   id: number;
@@ -32,15 +32,17 @@ export type GalleryItem = {
   featured: boolean;
 };
 
-export type ProgramKey = "skills" | "women" | "remedial" | "health" | "env";
 export const PROGRAM_ACCENTS = ["blue", "orange", "green", "rose", "emerald"] as const;
 
 export type Program = {
-  key: ProgramKey;
   /** URL segment: /programs/<slug> */
   slug: string;
-  /** Matching category in the photo gallery */
-  galleryCat: GalleryCategory;
+  /** Name of a program-icons.ts icon */
+  icon: string;
+  /** Hidden programmes are not shown on the website. */
+  published: boolean;
+  /** Gallery category whose photos also appear on the programme page, if any. */
+  galleryCat: GalleryCategory | null;
   title: string;
   short: string;
   tagline: string;

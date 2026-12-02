@@ -4,14 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Baby,
   BadgeCheck,
   BookOpen,
+  Briefcase,
   Building2,
   CalendarCheck,
   CheckCircle2,
+  Droplets,
   Eye,
   FileCheck,
   GraduationCap,
+  HandHeart,
   Heart,
   HeartPulse,
   Landmark,
@@ -20,10 +24,13 @@ import {
   MapPin,
   Phone,
   Quote,
+  Sparkles,
   Sprout,
+  Stethoscope,
   Target,
   UserRound,
   Users,
+  Utensils,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -33,7 +40,6 @@ import {
   type GalleryItem,
   type Partner,
   type Program,
-  type ProgramKey,
   type ProgramLink,
   type SiteSettings,
 } from "@/lib/data";
@@ -264,13 +270,25 @@ export function AboutView({
   );
 }
 
-export const programIcons: Record<ProgramKey, LucideIcon> = {
-  skills: Laptop,
-  women: UserRound,
-  remedial: BookOpen,
-  health: HeartPulse,
-  env: Sprout,
+/** The icons a programme can use, by the names stored in the database (see lib/program-icons.ts). */
+export const programIcons: Record<string, LucideIcon> = {
+  laptop: Laptop,
+  "user-round": UserRound,
+  "book-open": BookOpen,
+  "heart-pulse": HeartPulse,
+  sprout: Sprout,
+  "graduation-cap": GraduationCap,
+  "hand-heart": HandHeart,
+  users: Users,
+  baby: Baby,
+  stethoscope: Stethoscope,
+  utensils: Utensils,
+  briefcase: Briefcase,
+  droplets: Droplets,
+  sparkles: Sparkles,
 };
+
+export const programIcon = (name: string): LucideIcon => programIcons[name] ?? Sparkles;
 
 export function ProgramsGridView({
   c,
@@ -288,16 +306,17 @@ export function ProgramsGridView({
           <SectionHeading eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} subtitle={c.subtitle} />
         )}
 
-        <div className={`${heading ? "mt-14" : ""} grid gap-6 sm:grid-cols-2 lg:grid-cols-5`}>
+        {/* Five across on large screens like before; any extra cards wrap and stay centred. */}
+        <div className={`${heading ? "mt-14" : ""} flex flex-wrap justify-center gap-6`}>
           {programs.map((p, i) => {
-            const Icon = programIcons[p.key];
+            const Icon = programIcon(p.icon);
             return (
               <Link
-                key={p.key}
+                key={p.slug}
                 href={programHref(p)}
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_-20px_rgba(10,31,77,0.35)] ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(10,31,77,0.45)]"
+                className="group flex w-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_-20px_rgba(10,31,77,0.35)] ring-1 ring-slate-100 transition duration-300 sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_6rem)/5)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(10,31,77,0.45)]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image

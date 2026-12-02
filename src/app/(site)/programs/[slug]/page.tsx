@@ -10,9 +10,11 @@ import { programHref, telHref } from "@/lib/data";
 import { getGallery, getPrograms, getSettings } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
 
-// The five programme pages are prerendered; unknown slugs fall through to notFound() below.
+// The visible programme pages are prerendered; unknown or hidden slugs fall through to notFound() below.
 export async function generateStaticParams() {
-  return (await getPrograms()).map((p) => ({ slug: p.slug }));
+  const slugs = (await getPrograms()).map((p) => ({ slug: p.slug }));
+  // The build needs at least one entry even if every programme is hidden.
+  return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 const findProgram = async (slug: string) => (await getPrograms()).find((p) => p.slug === slug);
@@ -38,11 +40,11 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
   const photoSet = [
     ...p.images.slice(1).map((src) => ({ src, alt: `${p.title} activity` })),
     ...gallery
-      .filter((g) => g.cat === p.galleryCat && !p.images.some((img) => img.src === g.src.src))
+      .filter((g) => p.galleryCat !== null && g.cat === p.galleryCat && !p.images.some((img) => img.src === g.src.src))
       .map((g) => ({ src: g.src, alt: g.alt })),
   ].slice(0, 9);
 
-  const others = programs.filter((o) => o.key !== p.key);
+  const others = programs.filter((o) => o.slug !== p.slug);
   const tel = telHref(org.phones[0]);
 
   return (
@@ -137,11 +139,12 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
                 </div>
               </div>
 
+              {others.length > 0 && (
               <div className="rounded-3xl bg-white p-6 shadow-[0_10px_40px_-20px_rgba(10,31,77,0.35)] ring-1 ring-slate-100" data-reveal>
                 <h3 className="font-display text-lg font-bold text-navy-900">Other programmes</h3>
                 <ul className="mt-4 space-y-3">
                   {others.map((o) => (
-                    <li key={o.key}>
+                    <li key={o.slug}>
                       <Link href={programHref(o)} className="group flex items-center gap-4 rounded-2xl p-2 transition hover:bg-slate-50">
                         <span className="relative size-16 shrink-0 overflow-hidden rounded-xl">
                           <Image src={o.cover} alt="" fill placeholder="blur" sizes="64px" className="object-cover" />
@@ -152,11 +155,13 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
                   ))}
                 </ul>
               </div>
+              )}
             </aside>
           </div>
         </section>
 
         {/* Photos */}
+        {photoSet.length > 0 && (
         <section className="bg-slate-50 py-16 sm:py-24">
           <div className="container-x">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
@@ -194,6 +199,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
             </div>
           </div>
         </section>
+        )}
 
         <DonateCTA />
       </main>

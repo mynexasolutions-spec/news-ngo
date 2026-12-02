@@ -1,5 +1,5 @@
 import "server-only";
-import { getPrograms } from "@/lib/content";
+import { getAllPrograms } from "@/lib/content";
 import {
   DONATION_MODES,
   financialYear,
@@ -14,8 +14,12 @@ export const PAGE_SIZE = 50;
 
 /** "General" plus the programmes on the website, for the donation form and filters. */
 export async function getProgramOptions(): Promise<ProgramOption[]> {
-  const programs = await getPrograms();
-  return [{ value: "general", label: "General (any programme)" }, ...programs.map((p) => ({ value: p.slug, label: p.title }))];
+  // Hidden programmes are included so donations to them can still be recorded and read.
+  const programs = await getAllPrograms();
+  return [
+    { value: "general", label: "General (any programme)" },
+    ...programs.map((p) => ({ value: p.slug, label: p.published ? p.title : `${p.title} (hidden)` })),
+  ];
 }
 
 /** Turns a stored programme value into its label. */

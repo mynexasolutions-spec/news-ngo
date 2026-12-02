@@ -41,12 +41,13 @@ const DEFAULT_IMPACT = {
 
 type ProgramRow = {
   slug: string;
-  key: Program["key"];
+  icon: string;
+  published: boolean;
   title: string;
   short: string;
   tagline: string;
   accent: Program["accent"];
-  gallery_cat: Program["galleryCat"];
+  gallery_cat: string | null;
   cover: Photo;
   images: Photo[];
   paragraphs: string[];
@@ -55,8 +56,9 @@ type ProgramRow = {
 };
 
 export const toProgram = (r: ProgramRow): Program => ({
-  key: r.key,
   slug: r.slug,
+  icon: r.icon,
+  published: r.published,
   galleryCat: r.gallery_cat,
   title: r.title,
   short: r.short,
@@ -69,13 +71,19 @@ export const toProgram = (r: ProgramRow): Program => ({
   list: r.list ?? [],
 });
 
-export async function getPrograms(): Promise<Program[]> {
+/** Every programme, hidden ones included. For the admin. */
+export async function getAllPrograms(): Promise<Program[]> {
   "use cache";
   cacheLife("days");
   cacheTag(CONTENT_TAGS.programs);
   const { data, error } = await db().from("programs").select("*").order("sort_order").order("slug");
   if (error) fail("programs", error.message);
   return (data as ProgramRow[]).map(toProgram);
+}
+
+/** The programmes visitors see: hidden ones left out. */
+export async function getPrograms(): Promise<Program[]> {
+  return (await getAllPrograms()).filter((p) => p.published);
 }
 
 export async function getProgramLinks(): Promise<ProgramLink[]> {
@@ -93,6 +101,22 @@ export async function getGallery(): Promise<GalleryItem[]> {
     .order("id");
   if (error) fail("gallery", error.message);
   return (data ?? []).map((r) => ({ id: r.id, src: r.photo, alt: r.caption, cat: r.category, featured: r.featured }));
+}
+
+/** Gallery category names, in the order set in the admin. Categories only used by photos are included too. */
+export async function getGalleryCategories(): Promise<string[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(CONTENT_TAGS.gallery);
+  const [cats, used] = await Promise.all([
+    db().from("gallery_categories").select("name").order("sort_order").order("id"),
+    db().from("gallery").select("category"),
+  ]);
+  if (cats.error) fail("gallery categories", cats.error.message);
+  if (used.error) fail("gallery categories", used.error.message);
+  const names = (cats.data ?? []).map((r) => r.name as string);
+  for (const r of used.data ?? []) if (!names.includes(r.category)) names.push(r.category);
+  return names;
 }
 
 /** Shown if a slot has no photo yet, so a page never breaks. */
@@ -153,6 +177,6 @@ export async function getLanding(): Promise<LandingContent> {
 /** Current year for the footer's copyright line (cached, so it flips on its own each January). */
 export async function getCurrentYear(): Promise<number> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   return new Date().getFullYear();
 }

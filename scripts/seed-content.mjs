@@ -24,6 +24,9 @@ const content = JSON.parse(fs.readFileSync(path.join(root, "scripts/seed/content
 const cachePath = path.join(root, "scripts/seed/.uploads.json");
 const uploads = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, "utf8")) : {};
 
+// The icon each launch programme uses (see src/lib/program-icons.ts).
+const ICONS = { skills: "laptop", women: "user-round", remedial: "book-open", health: "heart-pulse", env: "sprout" };
+
 const ik = new ImageKit({ privateKey: process.env.IMAGEKIT_PRIVATE_KEY });
 const db = new pg.Client({ connectionString: process.env.Direct_connection_str, ssl: { rejectUnauthorized: false } });
 
@@ -97,9 +100,9 @@ try {
       for (const img of p.images) images.push(await photo(img, "programs"));
       await db.query(
         `insert into public.programs
-           (slug, key, sort_order, title, short, tagline, accent, gallery_cat, cover, images, paragraphs, list_title, list)
+           (slug, icon, sort_order, title, short, tagline, accent, gallery_cat, cover, images, paragraphs, list_title, list)
          values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
-        [p.slug, p.key, i, p.title, p.short, p.tagline, p.accent, p.galleryCat, cover, JSON.stringify(images), p.paragraphs, p.listTitle, p.list],
+        [p.slug, ICONS[p.key] ?? "sparkles", i, p.title, p.short, p.tagline, p.accent, p.galleryCat, cover, JSON.stringify(images), p.paragraphs, p.listTitle, p.list],
       );
     }
     return content.programs.length;

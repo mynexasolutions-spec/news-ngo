@@ -131,6 +131,39 @@ create table if not exists public.programs (
   updated_at timestamptz not null default now()
 );
 
+-- Programme extras (safe to re-run): an icon picked from a list, a visible/hidden flag, and the
+-- gallery category becomes optional. The old fixed `key` column is no longer used.
+alter table public.programs add column if not exists icon text;
+alter table public.programs add column if not exists published boolean not null default true;
+alter table public.programs alter column gallery_cat drop not null;
+alter table public.programs alter column key drop not null;
+alter table public.programs drop constraint if exists programs_key_key;
+update public.programs
+  set icon = case key
+    when 'skills' then 'laptop'
+    when 'women' then 'user-round'
+    when 'remedial' then 'book-open'
+    when 'health' then 'heart-pulse'
+    when 'env' then 'sprout'
+    else 'sparkles'
+  end
+  where icon is null;
+alter table public.programs alter column icon set default 'sparkles';
+alter table public.programs alter column icon set not null;
+
+-- Gallery categories are managed from the admin instead of being fixed in the code.
+create table if not exists public.gallery_categories (
+  id bigint generated always as identity primary key,
+  name text not null unique,
+  sort_order int not null default 0
+);
+alter table public.gallery drop constraint if exists gallery_category_check;
+-- The launch categories, added only while the table is still empty.
+insert into public.gallery_categories (name, sort_order)
+  select v.name, v.ord
+  from (values ('Skills', 0), ('Women', 1), ('Education', 2), ('Health', 3), ('Environment', 4), ('Events', 5)) as v(name, ord)
+  where not exists (select 1 from public.gallery_categories);
+
 -- Fixed photo slots on the website (hero, banners, section backgrounds…).
 create table if not exists public.site_photos (
   slot text primary key,
@@ -202,10 +235,11 @@ alter table public.partners enable row level security;
 alter table public.settings enable row level security;
 alter table public.enquiries enable row level security;
 alter table public.landing_content enable row level security;
+alter table public.gallery_categories enable row level security;
 
 revoke all on public.admin, public.login_attempts, public.donations, public.receipt_counters,
   public.gallery, public.programs, public.site_photos, public.partners, public.settings, public.enquiries,
-  public.landing_content
+  public.landing_content, public.gallery_categories
   from anon, authenticated;
 revoke execute on function public.assign_receipt_no(), public.touch_updated_at(), public.file_in_use(text)
   from public, anon, authenticated;
