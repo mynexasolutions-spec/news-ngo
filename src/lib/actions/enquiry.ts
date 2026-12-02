@@ -28,7 +28,7 @@ export async function submitEnquiry(_prev: EnquiryFormState, form: FormData): Pr
   if (values.message.length > 3000) return { values, error: "Please keep the message under 3000 characters." };
   const topic: EnquiryTopic = (ENQUIRY_TOPICS as readonly string[]).includes(values.topic)
     ? (values.topic as EnquiryTopic)
-    : "General";
+    : "Other";
 
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || null;

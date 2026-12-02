@@ -209,6 +209,59 @@ create table if not exists public.enquiries (
 );
 create index if not exists enquiries_created_at_idx on public.enquiries (created_at desc);
 
+-- ───────────────────────── Careers ─────────────────────────
+-- Openings shown on /careers, managed from the admin.
+create table if not exists public.careers (
+  id bigint generated always as identity primary key,
+  kind text not null check (kind in ('Job', 'Volunteer')),
+  title text not null,
+  location text not null default '',
+  commitment text not null default '',
+  description text not null default '',
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists careers_created_at_idx on public.careers (created_at desc);
+
+-- Applications from the /careers form. The resume is a private ImageKit file (max 1 MB);
+-- the opening's title is copied in so the application still makes sense if the opening is deleted.
+create table if not exists public.career_applications (
+  id bigint generated always as identity primary key,
+  career_id bigint references public.careers (id) on delete set null,
+  career_title text not null,
+  kind text not null check (kind in ('Job', 'Volunteer', 'General')),
+  name text not null,
+  phone text not null,
+  email text,
+  message text,
+  resume_file_id text,
+  resume_file_path text,
+  resume_name text,
+  status text not null default 'New' check (status in ('New', 'Shortlisted', 'Selected', 'Rejected')),
+  notes text,
+  ip text,
+  created_at timestamptz not null default now()
+);
+create index if not exists career_applications_created_at_idx on public.career_applications (created_at desc);
+
+-- ───────────────────────── Blogs ─────────────────────────
+-- Posts on /blog. `body` is plain text: paragraphs split by an empty line, "## " starts a heading,
+-- and a line "[photo 2]" places the second photo of `images` there.
+create table if not exists public.blogs (
+  id bigint generated always as identity primary key,
+  slug text not null unique,
+  title text not null,
+  summary text not null default '',
+  cover jsonb not null,
+  body text not null default '',
+  images jsonb not null default '[]',
+  published boolean not null default false,
+  published_on date not null default current_date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists blogs_published_on_idx on public.blogs (published_on desc, id desc);
+
 -- True while any content row still points at this ImageKit file, so a photo shared by
 -- several places (e.g. a gallery photo also used as a banner) is only deleted when the last use goes.
 create or replace function public.file_in_use(fid text)
@@ -221,6 +274,7 @@ as $$
       or exists (select 1 from programs where cover->>'fileId' = fid or images @> jsonb_build_array(jsonb_build_object('fileId', fid)))
       or exists (select 1 from site_photos where photo->>'fileId' = fid)
       or exists (select 1 from partners where logo->>'fileId' = fid)
+      or exists (select 1 from blogs where cover->>'fileId' = fid or images @> jsonb_build_array(jsonb_build_object('fileId', fid)))
 $$;
 
 -- ───────────────────────── Lock everything down ─────────────────────────
@@ -236,10 +290,13 @@ alter table public.settings enable row level security;
 alter table public.enquiries enable row level security;
 alter table public.landing_content enable row level security;
 alter table public.gallery_categories enable row level security;
+alter table public.careers enable row level security;
+alter table public.career_applications enable row level security;
+alter table public.blogs enable row level security;
 
 revoke all on public.admin, public.login_attempts, public.donations, public.receipt_counters,
   public.gallery, public.programs, public.site_photos, public.partners, public.settings, public.enquiries,
-  public.landing_content, public.gallery_categories
+  public.landing_content, public.gallery_categories, public.careers, public.career_applications, public.blogs
   from anon, authenticated;
 revoke execute on function public.assign_receipt_no(), public.touch_updated_at(), public.file_in_use(text)
   from public, anon, authenticated;

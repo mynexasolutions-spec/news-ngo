@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
-  navLinks,
+  footerLinks,
   programHref,
   telHref,
   type GalleryItem,
@@ -212,7 +212,7 @@ export function AboutView({
                 </div>
               </div>
               <Link
-                href="/contact"
+                href="/support-us"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-base font-bold transition hover:bg-white hover:text-navy-900"
               >
                 {c.cta} <ArrowRight className="size-4" />
@@ -696,7 +696,7 @@ export function FooterView({
         <div>
           <h3 className="font-display text-lg font-bold">Quick Links</h3>
           <ul className="mt-5 space-y-3 text-base text-white">
-            {navLinks.map((l) => (
+            {footerLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-brand-orange">{l.label}</Link>
               </li>

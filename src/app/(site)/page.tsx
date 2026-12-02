@@ -7,10 +7,12 @@ import { Partners } from "@/components/Partners";
 import Contact from "@/components/Contact";
 import { DonateCTA } from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
+import { OrganizationJsonLd } from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <>
+      <OrganizationJsonLd />
       <PageTransition>
       <main>
         <Hero />

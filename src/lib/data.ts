@@ -15,10 +15,17 @@ export type Photo = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Programs", href: "/programs" },
+  { label: "Support Us", href: "/support-us" },
+  { label: "Career", href: "/careers" },
+];
+
+/** Footer "Quick Links": the menu plus pages that are not in the top menu. */
+export const footerLinks = [
+  ...navLinks,
   { label: "Gallery", href: "/gallery" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Blog", href: "/blog" },
 ];
 
 /** Gallery categories are managed in the admin (Gallery → Categories); this is just a name. */

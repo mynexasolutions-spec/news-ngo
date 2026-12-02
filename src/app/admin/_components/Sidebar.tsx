@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
+  Briefcase,
   ChevronsLeft,
   ChevronsRight,
   ExternalLink,
+  FileText,
   HandCoins,
   Handshake,
   Images,
@@ -16,6 +18,7 @@ import {
   LayoutTemplate,
   LogOut,
   Menu,
+  Newspaper,
   Settings,
   Shapes,
   X,
@@ -27,8 +30,11 @@ const nav = [
   { href: "/admin/donations", label: "Donations", icon: HandCoins },
   { href: "/admin/landing", label: "Landing Page", icon: LayoutPanelTop },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+  { href: "/admin/careers", label: "Careers", icon: Briefcase },
+  { href: "/admin/applications", label: "Applications", icon: FileText },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/programs", label: "Programs", icon: Shapes },
+  { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { href: "/admin/site-photos", label: "Site Photos", icon: LayoutTemplate },
   { href: "/admin/partners", label: "Partners", icon: Handshake },
   { href: "/admin/settings", label: "Settings", icon: Settings },

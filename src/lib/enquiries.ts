@@ -1,6 +1,12 @@
 // Contact-form enquiries: shared by the public form, its server action and the admin inbox.
 
-export const ENQUIRY_TOPICS = ["General", "Donation", "Volunteering", "CSR Partnership", "Course Enrolment"] as const;
+export const ENQUIRY_TOPICS = [
+  "Volunteer",
+  "CSR Partner / Institution",
+  "Donate",
+  "Course / Program enquiry",
+  "Other",
+] as const;
 export type EnquiryTopic = (typeof ENQUIRY_TOPICS)[number];
 
 export const ENQUIRY_STATUSES = ["New", "Contacted", "Closed"] as const;

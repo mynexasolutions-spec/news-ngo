@@ -4,6 +4,8 @@ import { db } from "./server/db";
 import type { GalleryItem, Partner, Photo, Program, ProgramLink, SiteSettings } from "./data";
 import { SLOT_KEYS, type SitePhoto, type SitePhotos } from "./site-photos";
 import { mergeLanding, type LandingContent } from "./landing";
+import type { Career } from "./careers";
+import type { Blog } from "./blogs";
 
 // Website content, cached until the admin changes it. Each admin save calls updateTag() with the
 // matching tag below, so the public pages show the change on the next request.
@@ -14,6 +16,8 @@ export const CONTENT_TAGS = {
   sitePhotos: "site-photos",
   partners: "partners",
   landing: "landing",
+  careers: "careers",
+  blogs: "blogs",
 } as const;
 
 function fail(what: string, message: string): never {
@@ -145,6 +149,54 @@ export async function getPartners(): Promise<Partner[]> {
   const { data, error } = await db().from("partners").select("id, name, logo").order("sort_order").order("id");
   if (error) fail("partners", error.message);
   return (data ?? []).map((r) => ({ id: r.id, name: r.name, logo: r.logo }));
+}
+
+/** Every career opening, hidden ones included, newest first. For the admin. */
+export async function getAllCareers(): Promise<Career[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(CONTENT_TAGS.careers);
+  const { data, error } = await db()
+    .from("careers")
+    .select("id, kind, title, location, commitment, description, published")
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
+  if (error) fail("careers", error.message);
+  return (data ?? []) as Career[];
+}
+
+/** The openings visitors see on /careers. */
+export async function getCareers(): Promise<Career[]> {
+  return (await getAllCareers()).filter((c) => c.published);
+}
+
+/** Every blog post, drafts included, newest first. For the admin. */
+export async function getAllBlogs(): Promise<Blog[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(CONTENT_TAGS.blogs);
+  const { data, error } = await db()
+    .from("blogs")
+    .select("id, slug, title, summary, cover, body, images, published, published_on")
+    .order("published_on", { ascending: false })
+    .order("id", { ascending: false });
+  if (error) fail("blogs", error.message);
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    summary: r.summary,
+    cover: r.cover as Photo,
+    body: r.body,
+    images: (r.images as Photo[]) ?? [],
+    published: r.published,
+    publishedOn: r.published_on,
+  }));
+}
+
+/** The posts visitors see on /blog. */
+export async function getBlogs(): Promise<Blog[]> {
+  return (await getAllBlogs()).filter((b) => b.published);
 }
 
 /** Numbers shown in the impact section, counted from the content so they stay true. */

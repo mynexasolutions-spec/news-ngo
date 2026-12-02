@@ -53,8 +53,8 @@ export default function ContactForm({ whatsappNumber, orgShort }: { whatsappNumb
               <input name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={v?.email} className={input} />
             </label>
             <label className="block sm:col-span-2">
-              <span className="mb-1.5 block text-sm font-bold text-ink">I&apos;m interested in</span>
-              <select name="topic" className={input} defaultValue={v?.topic ?? "General"}>
+              <span className="mb-1.5 block text-sm font-bold text-ink">How would you like to support us?</span>
+              <select name="topic" className={input} defaultValue={v?.topic ?? ENQUIRY_TOPICS[0]}>
                 {ENQUIRY_TOPICS.map((t) => (
                   <option key={t}>{t}</option>
                 ))}

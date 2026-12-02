@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: imagekit ? [new URL(`${imagekit}/newsngo/**`)] : [],
   },
+  // The Contact page became Support Us; old links and bookmarks still land on it.
+  async redirects() {
+    return [{ source: "/contact", destination: "/support-us", permanent: true }];
+  },
   experimental: {
     // Donation proofs and photos are uploaded through Server Actions (5 MB file + form fields).
     serverActions: { bodySizeLimit: "6mb" },

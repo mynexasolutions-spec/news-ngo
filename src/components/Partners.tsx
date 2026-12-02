@@ -1,11 +1,38 @@
-import { FileBadge, FileCheck, FileText, Landmark, ScrollText, ShieldCheck } from "lucide-react";
+import { FileBadge, FileCheck, FileText, Handshake, Landmark, ScrollText, ShieldCheck } from "lucide-react";
 import { getLanding, getPartners, getSettings } from "@/lib/content";
 import { PartnersView } from "./landing-views";
+import PartnerContact from "./PartnerContact";
 import { SectionHeading } from "./ui";
 
 export async function Partners() {
-  const [landing, partners] = await Promise.all([getLanding(), getPartners()]);
-  return <PartnersView c={landing.partners} partners={partners} />;
+  const [landing, partners, { org, whatsappNumber }] = await Promise.all([getLanding(), getPartners(), getSettings()]);
+  return (
+    <>
+      <PartnersView c={landing.partners} partners={partners} />
+      {/* Shown even before any partner logo is added. */}
+      <section className={partners.length ? "pb-16 sm:pb-20" : "py-16 sm:py-20"}>
+        <div className="container-x">
+          <div
+            className="flex flex-col gap-6 rounded-3xl bg-white p-6 shadow-[0_10px_30px_-18px_rgba(10,31,77,0.4)] ring-1 ring-slate-100 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+            data-reveal
+          >
+            <div className="flex gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-blue-soft text-brand-blue">
+                <Handshake className="size-6" />
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-bold text-navy-900">Become a partner</h3>
+                <p className="mt-1 max-w-md text-base text-ink">
+                  CSR partners and institutions: write to us or call to discuss a collaboration.
+                </p>
+              </div>
+            </div>
+            <PartnerContact email={org.email} phones={org.phones} whatsappNumber={whatsappNumber} orgShort={org.short} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }
 
 const regStyles = [
