@@ -7,7 +7,6 @@ import type { Photo } from "./data";
 export const SITE_PHOTO_SLOTS = {
   hero: { label: "Home · top banner", where: "Large photo at the top of the home page", alt: true },
   about_main: { label: "About · main photo", where: "About section on the Home and About pages", alt: true },
-  about_inset: { label: "About · small photo", where: "Small photo over the corner of the main About photo", alt: true },
   change_main: { label: "Why it matters · main photo", where: "“Creating Real Change” section on the home page", alt: true },
   change_1: { label: "Why it matters · small photo 1", where: "Row of three small photos in “Creating Real Change”", alt: false },
   change_2: { label: "Why it matters · small photo 2", where: "Row of three small photos in “Creating Real Change”", alt: false },

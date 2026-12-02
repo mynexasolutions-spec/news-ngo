@@ -410,10 +410,6 @@
       "src": "@asset:photos/hero-lab.jpg",
       "alt": "Trainees at work in the NEWS computer lab"
     },
-    "about_inset": {
-      "src": "@asset:photos/remedial-3.jpg",
-      "alt": "Children in a remedial education class"
-    },
     "change_main": {
       "src": "@asset:photos/remedial-1.jpg",
       "alt": "Children learning together in a NEWS remedial class"

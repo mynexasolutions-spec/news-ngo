@@ -159,7 +159,7 @@ export function AboutView({
   yearsLabel,
 }: {
   c: LandingContent["about"];
-  photos: Pick<SitePhotos, "about_main" | "about_inset">;
+  photos: Pick<SitePhotos, "about_main">;
   org: SiteSettings["org"];
   yearsLabel: string;
 }) {
@@ -180,18 +180,6 @@ export function AboutView({
                 sizes="(min-width: 1024px) 45vw, 95vw"
                 className="object-cover"
               />
-            </div>
-            <div className="absolute right-5 bottom-0 w-36 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:w-52">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={photos.about_inset}
-                  alt={photos.about_inset.alt ?? ""}
-                  fill
-                  placeholder="blur"
-                  sizes="210px"
-                  className="object-cover"
-                />
-              </div>
             </div>
             <div className="absolute top-6 left-0 animate-float rounded-2xl bg-white px-4 py-3 shadow-xl sm:top-8 sm:px-5 sm:py-4">
               <p className="font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">{yearsLabel}</p>

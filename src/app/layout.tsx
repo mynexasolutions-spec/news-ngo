@@ -28,8 +28,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior: smooth for in-page anchors, instant jump to top on page change
-    <html lang="en" className="antialiased" data-scroll-behavior="smooth">
-      <body className="min-h-screen overflow-x-hidden">
+    <html lang="en" className="antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="min-h-screen overflow-x-hidden" suppressHydrationWarning>
         {children}
         <RevealObserver />
       </body>
