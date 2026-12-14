@@ -19,6 +19,7 @@ export const navLinks = [
   { label: "Programs", href: "/programs" },
   { label: "Support Us", href: "/support-us" },
   { label: "Career", href: "/careers" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /** Footer "Quick Links": the menu plus pages that are not in the top menu. */
@@ -26,7 +27,28 @@ export const footerLinks = [
   ...navLinks,
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
+  { label: "Policy & Compliance", href: "/compliance" },
 ];
+
+/** Extra addresses, shown on the Support Us cards and in the footer. The main one is in Admin → Settings. */
+export const NGO_PARTNER_EMAIL = "news.ngo085@gmail.com";
+export const VOLUNTEER_EMAIL = "news.ngo90@gmail.com";
+
+export const FACEBOOK_URL =
+  "https://www.facebook.com/pages/category/Charity-Organization/Nice-Education-Welfare-Society-1359289644121562/";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/news.ngo_";
+
+export type ComplianceKind = "certificate" | "policy";
+
+/** A certificate (with an image) or a written policy on the Policy & Compliance page. */
+export type ComplianceDoc = {
+  id: number;
+  kind: ComplianceKind;
+  title: string;
+  details: string;
+  photo: Photo | null;
+};
 
 /** Gallery categories are managed in the admin (Gallery → Categories); this is just a name. */
 export type GalleryCategory = string;

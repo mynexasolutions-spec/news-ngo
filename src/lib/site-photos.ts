@@ -18,7 +18,7 @@ export const SITE_PHOTO_SLOTS = {
   banner_about: { label: "Page banner · About", where: "Top banner of the About page", alt: false },
   banner_programs: { label: "Page banner · Programs", where: "Top banner of the Programs page", alt: false },
   banner_gallery: { label: "Page banner · Gallery", where: "Top banner of the Gallery page", alt: false },
-  banner_contact: { label: "Page banner · Contact", where: "Top banner of the Contact page", alt: false },
+  banner_contact: { label: "Page banner · Contact", where: "Top banner of the Contact and Support Us pages", alt: false },
   banner_donate: { label: "Page banner · Donate", where: "Top banner of the Donate page", alt: false },
 } as const;
 

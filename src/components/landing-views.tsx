@@ -10,6 +10,7 @@ import {
   Briefcase,
   Building2,
   CalendarCheck,
+  ChevronDown,
   CheckCircle2,
   Droplets,
   Eye,
@@ -34,7 +35,11 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
   footerLinks,
+  NGO_PARTNER_EMAIL,
+  VOLUNTEER_EMAIL,
   programHref,
   telHref,
   type GalleryItem,
@@ -46,6 +51,8 @@ import {
 import type { LandingContent } from "@/lib/landing";
 import type { SitePhoto, SitePhotos } from "@/lib/site-photos";
 import ContactForm from "./ContactForm";
+import FacebookIcon from "./FacebookIcon";
+import InstagramIcon from "./InstagramIcon";
 import { Logo, SectionHeading } from "./ui";
 
 const HERO_BADGE_ICONS = [CalendarCheck, FileCheck, BadgeCheck, Users, Landmark];
@@ -108,7 +115,7 @@ export function HeroView({
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                href="/donate"
+                href="/support-us"
                 className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-7 py-3.5 font-bold text-white shadow-xl shadow-brand-orange/30 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark"
               >
                 <Heart className="size-5 fill-white" /> {c.donateLabel}
@@ -188,7 +195,7 @@ export function AboutView({
           </div>
 
           {/* Story */}
-          <div className="flex flex-col justify-center" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
+          <div className="relative z-10 flex flex-col justify-center" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
             <p className="mb-3 text-sm font-bold tracking-[0.18em] text-brand-orange uppercase">
               {c.eyebrow}
             </p>
@@ -203,21 +210,26 @@ export function AboutView({
               {c.p2}
             </p>
 
-            <div className="mt-8 flex flex-col gap-5 rounded-2xl bg-navy-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-4">
-                <Quote className="size-8 shrink-0 text-brand-orange" />
-                <div>
-                  <p className="font-display text-lg font-bold">{org.chief.name}</p>
-                  <p className="text-base text-white">{org.chief.designation}</p>
-                </div>
-              </div>
-              <Link
-                href="/support-us"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-base font-bold transition hover:bg-white hover:text-navy-900"
-              >
-                {c.cta} <ArrowRight className="size-4" />
-              </Link>
-            </div>
+            {/* Founder card: the message opens over the content below, so the photo beside it keeps its size */}
+            <details className="group relative mt-8 rounded-2xl bg-navy-900 text-white open:rounded-b-none">
+              <summary className="flex cursor-pointer list-none flex-col gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start gap-4">
+                  <Quote className="size-8 shrink-0 text-brand-orange" />
+                  <span>
+                    <span className="block font-display text-lg font-bold">{org.chief.name}</span>
+                    <span className="block text-base text-white">{org.chief.designation}</span>
+                  </span>
+                </span>
+                <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-base font-bold transition hover:bg-white hover:text-navy-900">
+                  {c.founderButton} <ChevronDown className="size-4 transition group-open:rotate-180" />
+                </span>
+              </summary>
+              <p className="absolute inset-x-0 top-full rounded-b-2xl bg-navy-900 px-6 pb-6 shadow-2xl">
+                <span className="block border-t border-white/15 pt-5 text-base leading-relaxed whitespace-pre-line">
+                  {c.founderMessage}
+                </span>
+              </p>
+            </details>
           </div>
         </div>
 
@@ -614,10 +626,13 @@ export function DonateCTAView({
   c,
   photo,
   org,
+  href = "/support-us",
 }: {
   c: LandingContent["donate"];
   photo: SitePhoto;
   org: SiteSettings["org"];
+  /** Where the Donate Now button goes; null leaves the button out. */
+  href?: string | null;
 }) {
   return (
     <section id="donate" className="py-10 sm:py-14">
@@ -642,12 +657,14 @@ export function DonateCTAView({
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-              <Link
-                href="/donate"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-8 py-4 text-lg font-bold text-white shadow-xl shadow-brand-orange/40 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark"
-              >
-                <Heart className="size-5 fill-white" /> Donate Now
-              </Link>
+              {href && (
+                <Link
+                  href={href}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-8 py-4 text-lg font-bold text-white shadow-xl shadow-brand-orange/40 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark"
+                >
+                  <Heart className="size-5 fill-white" /> Donate Now
+                </Link>
+              )}
               <a
                 href={telHref(org.phones[0])}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-8 py-4 font-bold text-white transition hover:bg-white hover:text-navy-900"
@@ -691,6 +708,23 @@ export function FooterView({
               <span key={b} className="rounded-full bg-white/10 px-3 py-1">{b}</span>
             ))}
           </div>
+          <div className="mt-5 flex gap-3">
+            {[
+              { name: "Facebook", href: FACEBOOK_URL, Icon: FacebookIcon, hover: "hover:bg-[#1877F2]" },
+              { name: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon, hover: "hover:bg-[#E1306C]" },
+            ].map(({ name, href, Icon, hover }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${org.short} on ${name}`}
+                className={`grid size-11 place-items-center rounded-full bg-white/10 text-white transition ${hover}`}
+              >
+                <Icon className="size-5" />
+              </a>
+            ))}
+          </div>
         </div>
 
         <div>
@@ -701,9 +735,6 @@ export function FooterView({
                 <Link href={l.href} className="hover:text-brand-orange">{l.label}</Link>
               </li>
             ))}
-            <li>
-              <Link href="/donate" className="hover:text-brand-orange">Donate</Link>
-            </li>
           </ul>
         </div>
 
@@ -734,7 +765,11 @@ export function FooterView({
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-brand-orange" />
-              <a href={`mailto:${org.email}`} className="break-all hover:text-brand-orange">{org.email}</a>
+              <span className="flex min-w-0 flex-col gap-1.5">
+                {[...new Set([org.email, NGO_PARTNER_EMAIL, VOLUNTEER_EMAIL])].map((email) => (
+                  <a key={email} href={`mailto:${email}`} className="break-all hover:text-brand-orange">{email}</a>
+                ))}
+              </span>
             </li>
           </ul>
         </div>

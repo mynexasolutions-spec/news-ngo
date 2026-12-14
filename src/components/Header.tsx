@@ -47,9 +47,9 @@ export default function Header({ programs }: { programs: ProgramLink[] }) {
   };
 
   const desktopLink = (active: boolean) =>
-    `relative flex items-center gap-1 rounded-lg px-4 py-2 text-base font-semibold transition hover:text-brand-orange ${
+    `relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-[15px] font-semibold whitespace-nowrap xl:px-4 xl:text-base transition hover:text-brand-orange ${
       active
-        ? "text-brand-orange after:absolute after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-orange"
+        ? "text-brand-orange after:absolute after:inset-x-2.5 xl:after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-orange"
         : "text-ink"
     }`;
 
@@ -110,7 +110,7 @@ export default function Header({ programs }: { programs: ProgramLink[] }) {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/donate"
+            href="/support-us"
             className="hidden items-center gap-2 rounded-full bg-brand-orange px-5 py-2.5 text-base font-bold text-white shadow-lg shadow-brand-orange/30 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark sm:inline-flex"
           >
             <Heart className="size-4 fill-white" /> Donate Now
@@ -195,7 +195,7 @@ export default function Header({ programs }: { programs: ProgramLink[] }) {
             ),
           )}
           <Link
-            href="/donate"
+            href="/support-us"
             onClick={close}
             className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-6 py-4 text-base font-bold text-white"
           >

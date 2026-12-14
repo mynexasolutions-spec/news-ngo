@@ -9,7 +9,7 @@ export default async function SettingsPage() {
   const settings = await getSettings();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="space-y-8">
       <PageHeader title="Settings" subtitle={<>Signed in as {admin.email}</>} />
       {/* Remount after a save so the office/registration rows start from the saved data. */}
       <OrgForm key={JSON.stringify(settings)} settings={settings} />

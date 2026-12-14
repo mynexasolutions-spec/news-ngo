@@ -1,4 +1,5 @@
-import { FileBadge, FileCheck, FileText, Handshake, Landmark, ScrollText, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, FileBadge, FileCheck, FileText, Handshake, Landmark, ScrollText, ShieldCheck } from "lucide-react";
 import { getLanding, getPartners, getSettings } from "@/lib/content";
 import { PartnersView } from "./landing-views";
 import PartnerContact from "./PartnerContact";
@@ -44,7 +45,8 @@ const regStyles = [
   { icon: Landmark, card: "bg-sky-50 ring-sky-100", icon_: "text-sky-600" },
 ];
 
-export async function Legal() {
+/** `viewAll` adds a button to the Policy & Compliance page, for use on other pages. */
+export async function Legal({ viewAll = false }: { viewAll?: boolean }) {
   const { org, registrations } = await getSettings();
   return (
     <section className="py-6 sm:py-10">
@@ -79,6 +81,16 @@ export async function Legal() {
               );
             })}
           </ul>
+          {viewAll && (
+            <div className="mt-10 text-center">
+              <Link
+                href="/compliance"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-7 py-3 text-base font-bold text-white transition hover:bg-brand-orange-dark"
+              >
+                View All <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>

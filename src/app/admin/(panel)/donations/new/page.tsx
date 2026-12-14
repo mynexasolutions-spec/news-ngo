@@ -10,7 +10,7 @@ export default async function NewDonationPage() {
   const programOptions = await getProgramOptions();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="space-y-8">
       <PageHeader title="Add donation" subtitle="A receipt number is given automatically when you save." />
       <DonationForm
         action={saveDonation.bind(null, null)}

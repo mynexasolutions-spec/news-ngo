@@ -35,7 +35,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/adm
     }`;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <PageHeader
         title="Applications"
         subtitle="Job and volunteer applications from the Careers page. Resumes open in a new tab."

@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./server/db";
-import type { GalleryItem, Partner, Photo, Program, ProgramLink, SiteSettings } from "./data";
+import type { ComplianceDoc, GalleryItem, Partner, Photo, Program, ProgramLink, SiteSettings } from "./data";
 import { SLOT_KEYS, type SitePhoto, type SitePhotos } from "./site-photos";
 import { mergeLanding, type LandingContent } from "./landing";
 import type { Career } from "./careers";
@@ -18,6 +18,7 @@ export const CONTENT_TAGS = {
   landing: "landing",
   careers: "careers",
   blogs: "blogs",
+  compliance: "compliance",
 } as const;
 
 function fail(what: string, message: string): never {
@@ -149,6 +150,19 @@ export async function getPartners(): Promise<Partner[]> {
   const { data, error } = await db().from("partners").select("id, name, logo").order("sort_order").order("id");
   if (error) fail("partners", error.message);
   return (data ?? []).map((r) => ({ id: r.id, name: r.name, logo: r.logo }));
+}
+
+export async function getComplianceDocs(): Promise<ComplianceDoc[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(CONTENT_TAGS.compliance);
+  const { data, error } = await db()
+    .from("compliance_docs")
+    .select("id, kind, title, details, photo")
+    .order("sort_order")
+    .order("id");
+  if (error) fail("compliance documents", error.message);
+  return (data ?? []) as ComplianceDoc[];
 }
 
 /** Every career opening, hidden ones included, newest first. For the admin. */

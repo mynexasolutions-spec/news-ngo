@@ -1,33 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Mail, MessageCircle, Phone } from "lucide-react";
+import { Check, Copy, Mail, Phone } from "lucide-react";
 import { telHref } from "@/lib/data";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 /**
- * Email and phone for CSR partners and institutions. The email is written out in full: clicking it
- * opens the visitor's email app with the subject filled in, and "Copy" helps where no email app is set up.
+ * Email and phone for CSR partners, NGO partners and volunteers. The email is written out in full: clicking it
+ * opens the visitor's email app with the subject filled in, and the copy icon helps where no email app is set up.
  */
 export default function PartnerContact({
   email,
-  phones,
+  phones = [],
   whatsappNumber,
   orgShort,
   purpose = "partner",
 }: {
   email: string;
-  phones: string[];
+  /** Phone numbers to list next to WhatsApp; leave out to show none. */
+  phones?: string[];
   whatsappNumber: string;
   orgShort: string;
   /** Sets the email subject and the WhatsApp message. */
-  purpose?: "partner" | "volunteer";
+  purpose?: "partner" | "ngo" | "volunteer";
 }) {
   const [copied, setCopied] = useState(false);
-  const subject = purpose === "volunteer" ? `Volunteering with ${orgShort}` : `CSR / Partnership with ${orgShort}`;
-  const waText =
-    purpose === "volunteer"
-      ? `Hello ${orgShort}, I would like to volunteer with you.`
-      : `Hello ${orgShort}, we would like to discuss a partnership.`;
+  const { subject, waText } = {
+    partner: {
+      subject: `CSR / Partnership with ${orgShort}`,
+      waText: `Hello ${orgShort}, we would like to discuss a partnership.`,
+    },
+    ngo: {
+      subject: `NGO partnership with ${orgShort}`,
+      waText: `Hello ${orgShort}, our NGO would like to partner with you.`,
+    },
+    volunteer: {
+      subject: `Volunteering with ${orgShort}`,
+      waText: `Hello ${orgShort}, I would like to volunteer with you.`,
+    },
+  }[purpose];
 
   async function copy() {
     try {
@@ -43,7 +54,7 @@ export default function PartnerContact({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center gap-2">
         <a
           href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}
           className={`${pill} min-w-0 bg-brand-orange-soft text-navy-900 hover:bg-brand-orange hover:text-white`}
@@ -54,11 +65,11 @@ export default function PartnerContact({
         <button
           type="button"
           onClick={copy}
-          aria-label="Copy email address"
-          className={`${pill} bg-slate-100 text-sm text-navy-900 hover:bg-slate-200`}
+          aria-label={copied ? "Email address copied" : "Copy email address"}
+          title={copied ? "Copied" : "Copy email"}
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-slate-100 text-navy-900 transition hover:bg-slate-200"
         >
           {copied ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
-          {copied ? "Copied" : "Copy"}
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -73,7 +84,7 @@ export default function PartnerContact({
           rel="noopener noreferrer"
           className={`${pill} bg-[#25D366] text-white hover:bg-[#1ebe5b]`}
         >
-          <MessageCircle className="size-5 shrink-0" /> WhatsApp
+          <WhatsAppIcon className="size-5 shrink-0" /> WhatsApp
         </a>
       </div>
     </div>

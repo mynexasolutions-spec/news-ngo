@@ -1,12 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2, FileText, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
+import { CheckCircle2, FileText, Mail, Phone, Trash2 } from "lucide-react";
 import { APPLICATION_STATUSES, type ApplicationStatus, type CareerApplication } from "@/lib/careers";
 import ActionButton from "../../_components/ActionButton";
 import { buttonClass, inputClass } from "../../_components/form";
 import { useKeepValuesSubmit } from "../../_components/useKeepValuesSubmit";
 import { deleteApplication, updateApplication } from "./actions";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const statusStyle: Record<ApplicationStatus, string> = {
   New: "bg-brand-orange text-white",
@@ -50,7 +51,7 @@ export default function ApplicationCard({ application: a, received }: { applicat
           <Phone className="size-4" /> {a.phone}
         </a>
         <a href={`https://wa.me/${waNumber(a.phone)}`} target="_blank" rel="noopener noreferrer" className={link}>
-          <MessageCircle className="size-4" /> WhatsApp
+          <WhatsAppIcon className="size-4" /> WhatsApp
         </a>
         {a.email && (
           <a href={`mailto:${a.email}?subject=${encodeURIComponent(`Re: your application for ${a.career_title}`)}`} className={link}>

@@ -20,6 +20,7 @@ import { SectionHeading } from "@/components/ui";
 import { telHref } from "@/lib/data";
 import { getSettings, getSitePhotos, getStats } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = pageMeta(
   "Donate | NEWS NGO",
@@ -172,6 +173,7 @@ export default async function DonatePage() {
                   </span>
                 </a>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-2xl bg-[#25D366] px-5 py-4 text-base font-bold sm:text-lg transition hover:bg-[#1ebe5b]">
+                  <WhatsAppIcon className="size-5 shrink-0" />
                   WhatsApp us
                 </a>
                 <a href={mail} className="inline-flex min-w-0 items-center gap-3 rounded-2xl border border-white/20 px-5 py-4 text-base font-bold break-words transition sm:text-lg hover:bg-white hover:text-navy-900">

@@ -17,7 +17,7 @@ export default async function EditDonationPage({ params }: PageProps<"/admin/don
   if (!d) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="space-y-8">
       <PageHeader
         title={`Edit ${d.receipt_no}`}
         subtitle="The receipt number stays the same when you edit."

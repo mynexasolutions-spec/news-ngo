@@ -18,7 +18,8 @@ export type LandingContent = {
     yearsCaption: string;
     p1: string;
     p2: string;
-    cta: string;
+    founderButton: string;
+    founderMessage: string;
     visionTitle: string;
     visionText: string;
     missionTitle: string;
@@ -64,7 +65,9 @@ export const DEFAULT_LANDING: LandingContent = {
     yearsCaption: "Years of service",
     p1: "NEWS is a Delhi-based registered non-governmental organisation, established in 2015, creating lasting social impact through education, skill development, healthcare, women empowerment and community development.",
     p2: "We specialise in skill development and livelihood programmes that help youth gain industry-relevant skills and find meaningful work. With a strong grassroots presence in Delhi NCR, we work with government bodies, companies, educational institutions and development partners so that people from economically weaker sections get a fair chance to learn, grow and build a dignified future.",
-    cta: "Get in touch",
+    founderButton: "Founder's message",
+    founderMessage:
+      "When we started NEWS in 2015, our belief was simple: every person deserves the chance to learn, grow and build a dignified future. Education and skills can change the course of a young person's life, and of the whole family with them.\n\nI am grateful to our volunteers, partners and donors who walk with us. I invite you to join us, so that no one is left behind for want of an opportunity.",
     visionTitle: "Our Vision",
     visionText:
       "To secure education for all by ensuring access to quality, affordable education, with special emphasis on skill development for youth.",
@@ -202,7 +205,8 @@ export const SECTIONS: SectionDef[] = [
       { kind: "text", key: "yearsCaption", label: "Caption under the years number", max: 30 },
       { kind: "textarea", key: "p1", label: "First paragraph", max: 500, rows: 4 },
       { kind: "textarea", key: "p2", label: "Second paragraph", max: 800, rows: 6 },
-      { kind: "text", key: "cta", label: "Button next to the founder's name", max: 24 },
+      { kind: "text", key: "founderButton", label: "Button next to the founder's name", max: 24 },
+      { kind: "textarea", key: "founderMessage", label: "Founder's message (opens under the name)", max: 800, rows: 7 },
       { kind: "text", key: "visionTitle", label: "Vision heading", max: 30 },
       { kind: "textarea", key: "visionText", label: "Vision text", max: 300, rows: 3 },
       { kind: "text", key: "missionTitle", label: "Mission heading", max: 30 },

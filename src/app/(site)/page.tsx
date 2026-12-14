@@ -3,7 +3,7 @@ import About from "@/components/About";
 import { ProgramDetails, ProgramsGrid } from "@/components/Programs";
 import { Recognition, RealChange } from "@/components/Impact";
 import GalleryPreview from "@/components/GalleryPreview";
-import { Partners } from "@/components/Partners";
+import { Legal, Partners } from "@/components/Partners";
 import Contact from "@/components/Contact";
 import { DonateCTA } from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -21,6 +21,7 @@ export default function Home() {
         <ProgramDetails />
         <RealChange />
         <Recognition />
+        <Legal viewAll />
         <GalleryPreview />
         <Partners />
         <Contact />

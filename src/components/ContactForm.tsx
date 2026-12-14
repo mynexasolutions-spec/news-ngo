@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { submitEnquiry } from "@/lib/actions/enquiry";
 import { ENQUIRY_TOPICS, type EnquiryFormState } from "@/lib/enquiries";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const input =
   "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15";
@@ -32,8 +33,9 @@ export default function ContactForm({ whatsappNumber, orgShort }: { whatsappNumb
             href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${orgShort}, I just sent a message on your website.`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3 text-base font-bold text-white transition hover:bg-[#1ebe5b]"
+            className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-base font-bold text-white transition hover:bg-[#1ebe5b]"
           >
+            <WhatsAppIcon className="size-5 shrink-0" />
             Need a quicker reply? WhatsApp us
           </a>
         </div>

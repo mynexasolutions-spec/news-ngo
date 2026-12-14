@@ -19,7 +19,7 @@ export default async function EditBlogPage({ params, searchParams }: PageProps<"
   if (!b) notFound();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="space-y-8">
       <PageHeader
         title={b.title}
         subtitle={<Link href="/admin/blogs" className="text-brand-blue hover:underline">← All posts</Link>}

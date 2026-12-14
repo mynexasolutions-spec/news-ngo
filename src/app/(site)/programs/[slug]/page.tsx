@@ -9,6 +9,7 @@ import { DonateCTA } from "@/components/Footer";
 import { programHref, telHref } from "@/lib/data";
 import { getGallery, getPrograms, getSettings } from "@/lib/content";
 import PageTransition from "@/components/PageTransition";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 // The visible programme pages are prerendered; unknown or hidden slugs fall through to notFound() below.
 export async function generateStaticParams() {
@@ -38,7 +39,8 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
 
   // Programme photos first, then matching gallery photos (no duplicates)
   const photoSet = [
-    ...p.images.slice(1).map((src) => ({ src, alt: `${p.title} activity` })),
+    // The cover is already shown above, so leave out its copy if it is also in the photo list.
+    ...p.images.filter((img) => img.src !== p.cover.src).map((src) => ({ src, alt: `${p.title} activity` })),
     ...gallery
       .filter((g) => p.galleryCat !== null && g.cat === p.galleryCat && !p.images.some((img) => img.src === g.src.src))
       .map((g) => ({ src: g.src, alt: g.alt })),
@@ -111,7 +113,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
                 </p>
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
-                    href="/donate"
+                    href="/support-us"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-base font-bold text-white transition hover:bg-brand-orange-dark"
                   >
                     <Heart className="size-5 fill-white" /> Donate Now
@@ -128,6 +130,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-base font-bold text-white transition hover:bg-white hover:text-navy-900"
                   >
+                    <WhatsAppIcon className="size-5" />
                     Ask on WhatsApp
                   </a>
                   <a

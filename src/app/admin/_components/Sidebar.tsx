@@ -21,6 +21,7 @@ import {
   Newspaper,
   Settings,
   Shapes,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { logout } from "../actions";
@@ -37,6 +38,7 @@ const nav = [
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { href: "/admin/site-photos", label: "Site Photos", icon: LayoutTemplate },
   { href: "/admin/partners", label: "Partners", icon: Handshake },
+  { href: "/admin/compliance", label: "Compliance", icon: ShieldCheck },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 

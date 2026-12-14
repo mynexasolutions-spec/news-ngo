@@ -52,6 +52,29 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Themed scrollbar: orange thumb on a light track. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-orange);
+  border: 3px solid #f1f5f9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-orange-dark);
+}
+/* Firefox has no ::-webkit-scrollbar. Setting this in Chrome too would override the rules above. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-brand-orange) #f1f5f9;
+  }
+}
+
 /* ---------- Page transitions (React <ViewTransition>, see PageTransition.tsx) ---------- */
 
 /* Everything outside the page content (background, footer) swaps instantly */

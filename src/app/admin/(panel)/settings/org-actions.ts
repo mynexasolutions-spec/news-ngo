@@ -48,13 +48,10 @@ export async function saveOrgSettings(_prev: OrgState, form: FormData): Promise<
   if (offices.length === 0) return { error: "Add at least one office. The first one is shown as the registered office." };
   if (offices.some((o) => !o.label || !o.city || !o.address)) return { error: "Each office needs a label, city and address." };
 
-  const titles = all("reg_title");
-  const subs = all("reg_sub");
-  const values = all("reg_value");
-  const registrations: Registration[] = titles
-    .map((title, i) => ({ title, sub: subs[i] ?? "", value: values[i] ?? "" }))
-    .filter((r) => r.title || r.sub || r.value);
-  if (registrations.some((r) => !r.title || !r.value)) return { error: "Each registration needs a name and a number." };
+  // Registrations are edited under Admin → Compliance: keep the stored ones.
+  const { data: current, error: readError } = await db().from("settings").select("data").eq("id", 1).maybeSingle();
+  if (readError) return { error: "Could not save. Please try again." };
+  const registrations: Registration[] = (current?.data as SiteSettings | undefined)?.registrations ?? [];
 
   const data: SiteSettings = {
     org: { name, short, founded, email, phones, chief },

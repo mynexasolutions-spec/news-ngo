@@ -10,7 +10,7 @@ export default async function NewProgramPage() {
   const categories = await getGalleryCategories();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="space-y-8">
       <PageHeader
         title="Add programme"
         subtitle={

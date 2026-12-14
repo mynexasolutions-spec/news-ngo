@@ -10,9 +10,10 @@ const STATIC_PAGES: { path: string; changeFrequency: Entry["changeFrequency"]; p
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/programs", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/donate", changeFrequency: "monthly", priority: 0.9 },
   { path: "/support-us", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/compliance", changeFrequency: "monthly", priority: 0.5 },
   { path: "/gallery", changeFrequency: "weekly", priority: 0.6 },
   { path: "/careers", changeFrequency: "weekly", priority: 0.6 },
 ];

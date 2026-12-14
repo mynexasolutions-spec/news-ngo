@@ -1,5 +1,6 @@
 import { getSettings } from "@/lib/content";
 import { absoluteUrl, siteName, siteUrl } from "@/lib/seo";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/data";
 
 /** Structured data (schema.org) for search engines, rendered as a JSON-LD <script>. */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -28,6 +29,7 @@ export async function OrganizationJsonLd() {
         image: absoluteUrl("/og-image.png"),
         foundingDate: String(org.founded),
         email: org.email,
+        sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
         telephone: org.phones[0],
         founder: { "@type": "Person", name: org.chief.name, jobTitle: org.chief.designation },
         address: offices.map((o) => ({

@@ -22,7 +22,7 @@ export default async function EditProgramPage({ params, searchParams }: PageProp
   if (!p) notFound();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="space-y-8">
       <PageHeader
         title={p.title}
         subtitle={<Link href="/admin/programs" className="text-brand-blue hover:underline">← All programmes</Link>}

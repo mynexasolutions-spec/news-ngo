@@ -1,12 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Trash2 } from "lucide-react";
 import { ENQUIRY_STATUSES, type Enquiry, type EnquiryStatus } from "@/lib/enquiries";
 import ActionButton from "../../_components/ActionButton";
 import { buttonClass, inputClass } from "../../_components/form";
 import { useKeepValuesSubmit } from "../../_components/useKeepValuesSubmit";
 import { deleteEnquiry, updateEnquiry } from "./actions";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const statusStyle: Record<EnquiryStatus, string> = {
   New: "bg-brand-orange text-white",
@@ -42,7 +43,7 @@ export default function EnquiryCard({ enquiry: e, received }: { enquiry: Enquiry
           <Phone className="size-4" /> {e.phone}
         </a>
         <a href={`https://wa.me/${waNumber(e.phone)}`} target="_blank" rel="noopener noreferrer" className={link}>
-          <MessageCircle className="size-4" /> WhatsApp
+          <WhatsAppIcon className="size-4" /> WhatsApp
         </a>
         {e.email && (
           <a href={`mailto:${e.email}?subject=${encodeURIComponent(`Re: your ${e.topic.toLowerCase()} enquiry`)}`} className={link}>

@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { CheckCircle2, Plus, Save, X } from "lucide-react";
-import type { Office, Registration, SiteSettings } from "@/lib/data";
+import type { Office, SiteSettings } from "@/lib/data";
 import { Field, buttonClass, inputClass } from "../../_components/form";
 import { useKeepValuesSubmit } from "../../_components/useKeepValuesSubmit";
 import { saveOrgSettings, type OrgState } from "./org-actions";
@@ -14,7 +14,6 @@ export default function OrgForm({ settings }: { settings: SiteSettings }) {
   const [state, action, pending] = useActionState<OrgState, FormData>(saveOrgSettings, {});
   const onSubmit = useKeepValuesSubmit(action);
   const [offices, setOffices] = useState(() => withKeys<Office>(settings.offices));
-  const [regs, setRegs] = useState(() => withKeys<Registration>(settings.registrations));
   const { org } = settings;
 
   const removeBtn = "grid size-10 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-red-600";
@@ -92,30 +91,6 @@ export default function OrgForm({ settings }: { settings: SiteSettings }) {
         </ul>
         <button type="button" onClick={() => setOffices((l) => [...l, ...withKeys([{ label: "", city: "", address: "" }])])} className={`${buttonClass.secondary} mt-3`}>
           <Plus className="size-4" /> Add office
-        </button>
-      </section>
-
-      <section className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-7">
-        <h2 className="font-display text-lg font-bold text-navy-900">Legal & registration</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Shown in the Legal section. Keep the names “PAN”, “80G”, “12A” and “CSR-1” as they are: receipts and the donate page look them up by name.
-        </p>
-        <ul className="mt-5 space-y-3">
-          {regs.map((r) => (
-            <li key={r.key} className="flex gap-2 rounded-2xl bg-slate-50 p-3">
-              <div className="grid flex-1 gap-2 sm:grid-cols-3">
-                <input name="reg_title" defaultValue={r.title} placeholder="Name, e.g. 80G" aria-label="Registration name" className={inputClass} />
-                <input name="reg_sub" defaultValue={r.sub} placeholder="Detail, e.g. Income Tax Act" aria-label="Detail" className={inputClass} />
-                <input name="reg_value" defaultValue={r.value} placeholder="Number" aria-label="Number" className={`${inputClass} font-mono`} />
-              </div>
-              <button type="button" onClick={() => setRegs((l) => l.filter((x) => x.key !== r.key))} className={removeBtn} aria-label="Remove registration">
-                <X className="size-5" />
-              </button>
-            </li>
-          ))}
-        </ul>
-        <button type="button" onClick={() => setRegs((l) => [...l, ...withKeys([{ title: "", sub: "", value: "" }])])} className={`${buttonClass.secondary} mt-3`}>
-          <Plus className="size-4" /> Add registration
         </button>
       </section>
 

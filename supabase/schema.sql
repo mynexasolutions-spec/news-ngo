@@ -262,6 +262,18 @@ create table if not exists public.blogs (
 );
 create index if not exists blogs_published_on_idx on public.blogs (published_on desc, id desc);
 
+-- ───────────────────────── Policy & Compliance ─────────────────────────
+-- Certificates (with an image) and written policies shown on /compliance.
+create table if not exists public.compliance_docs (
+  id bigint generated always as identity primary key,
+  kind text not null check (kind in ('certificate', 'policy')),
+  title text not null,
+  details text not null default '',
+  photo jsonb,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
 -- True while any content row still points at this ImageKit file, so a photo shared by
 -- several places (e.g. a gallery photo also used as a banner) is only deleted when the last use goes.
 create or replace function public.file_in_use(fid text)
@@ -274,6 +286,7 @@ as $$
       or exists (select 1 from programs where cover->>'fileId' = fid or images @> jsonb_build_array(jsonb_build_object('fileId', fid)))
       or exists (select 1 from site_photos where photo->>'fileId' = fid)
       or exists (select 1 from partners where logo->>'fileId' = fid)
+      or exists (select 1 from compliance_docs where photo->>'fileId' = fid)
       or exists (select 1 from blogs where cover->>'fileId' = fid or images @> jsonb_build_array(jsonb_build_object('fileId', fid)))
 $$;
 
@@ -293,10 +306,12 @@ alter table public.gallery_categories enable row level security;
 alter table public.careers enable row level security;
 alter table public.career_applications enable row level security;
 alter table public.blogs enable row level security;
+alter table public.compliance_docs enable row level security;
 
 revoke all on public.admin, public.login_attempts, public.donations, public.receipt_counters,
   public.gallery, public.programs, public.site_photos, public.partners, public.settings, public.enquiries,
-  public.landing_content, public.gallery_categories, public.careers, public.career_applications, public.blogs
+  public.landing_content, public.gallery_categories, public.careers, public.career_applications, public.blogs,
+  public.compliance_docs
   from anon, authenticated;
 revoke execute on function public.assign_receipt_no(), public.touch_updated_at(), public.file_in_use(text)
   from public, anon, authenticated;
